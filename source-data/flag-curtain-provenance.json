@@ -1,0 +1,23 @@
+{
+  "tool": "built-in imagegen",
+  "flags": [
+    {
+      "region": "brasil",
+      "country": "Brazil",
+      "reference": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg",
+      "asset": "dist/assets/flag-curtain-brasil.webp"
+    },
+    {
+      "region": "africa",
+      "country": "Mozambique",
+      "reference": "https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique.svg",
+      "asset": "dist/assets/flag-curtain-africa.webp"
+    },
+    {
+      "region": "asia",
+      "country": "Thailand",
+      "reference": "https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg",
+      "asset": "dist/assets/flag-curtain-asia.webp"
+    }
+  ]
+}

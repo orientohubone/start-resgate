@@ -1,0 +1,26 @@
+{
+  "tool": "built-in imagegen",
+  "flags": [
+    {
+      "region": "brasil",
+      "country": "Brazil",
+      "reference": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg",
+      "asset": "dist/assets/flag-curtain-brasil.webp",
+      "prompt": "Use case: product-mockup. Asset type: photorealistic isolated draped flag curtain for the extreme right edge of a black website hero. Reference image is the accurate national flag of Brazil: preserve its exact colors, stripe order, emblems, geometry and any lettering without inventing extra insignia. Transform the reference into one long narrow hanging textile curtain, portrait 1024x1536. The single flag is rotated 90 degrees clockwise so its long axis hangs vertically top to bottom, gathered in elegant vertical folds, like a flowing waterfall of fabric. Tall slender silhouette: curtain occupies central 40 percent of the canvas width and almost full canvas height, straight right edge, softly undulating left edge, top and bottom may touch image edges. Natural heavy satin textile texture, subtle soft light and deep realistic shadows, subdued rich colors suitable beside a neon yellow map on a black site. No pole, no rod, no tiebacks, no surrounding environment, no floor, no other objects. Transparent background with real alpha, no checkerboard baked into image. Accurate flag design follows fabric folds and perspective; keep a sufficiently broad open fold near upper middle to recognize the national symbol. This is a fabric rendition of the provided flag, not a new flag design. No added words or logo."
+    },
+    {
+      "region": "africa",
+      "country": "Mozambique",
+      "reference": "https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique.svg",
+      "asset": "dist/assets/flag-curtain-africa.webp",
+      "prompt": "Use case: product-mockup. Asset type: photorealistic isolated draped flag curtain for the extreme right edge of a black website hero. Reference image is the accurate national flag of Mozambique: preserve its exact colors, stripe order, emblems, geometry and any lettering without inventing extra insignia. Transform the reference into one long narrow hanging textile curtain, portrait 1024x1536. The single flag is rotated 90 degrees clockwise so its long axis hangs vertically top to bottom, gathered in elegant vertical folds, like a flowing waterfall of fabric. Tall slender silhouette: curtain occupies central 40 percent of the canvas width and almost full canvas height, straight right edge, softly undulating left edge, top and bottom may touch image edges. Natural heavy satin textile texture, subtle soft light and deep realistic shadows, subdued rich colors suitable beside a neon yellow map on a black site. No pole, no rod, no tiebacks, no surrounding environment, no floor, no other objects. Transparent background with real alpha, no checkerboard baked into image. Accurate flag design follows fabric folds and perspective; keep a sufficiently broad open fold near upper middle to recognize the national symbol. This is a fabric rendition of the provided flag, not a new flag design. No added words or logo."
+    },
+    {
+      "region": "asia",
+      "country": "Thailand",
+      "reference": "https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg",
+      "asset": "dist/assets/flag-curtain-asia.webp",
+      "prompt": "Use case: product-mockup. Asset type: photorealistic isolated draped flag curtain for the extreme right edge of a black website hero. Reference image is the accurate national flag of Thailand: preserve its exact colors, stripe order, emblems, geometry and any lettering without inventing extra insignia. Transform the reference into one long narrow hanging textile curtain, portrait 1024x1536. The single flag is rotated 90 degrees clockwise so its long axis hangs vertically top to bottom, gathered in elegant vertical folds, like a flowing waterfall of fabric. Tall slender silhouette: curtain occupies central 40 percent of the canvas width and almost full canvas height, straight right edge, softly undulating left edge, top and bottom may touch image edges. Natural heavy satin textile texture, subtle soft light and deep realistic shadows, subdued rich colors suitable beside a neon yellow map on a black site. No pole, no rod, no tiebacks, no surrounding environment, no floor, no other objects. Transparent background with real alpha, no checkerboard baked into image. Accurate flag design follows fabric folds and perspective; keep a sufficiently broad open fold near upper middle to recognize the national symbol. This is a fabric rendition of the provided flag, not a new flag design. No added words or logo."
+    }
+  ]
+}

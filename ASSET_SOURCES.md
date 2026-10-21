@@ -1,0 +1,15 @@
+# Start Resgate — referências aplicadas
+
+Identidade: arquivos oficiais do Start Resgate e painéis aprovados em 06/10/2026.
+Paleta: #111111, #FFFFFF, #F3CF2C, #F58A1F, #F52323.
+Fontes: League Spartan (títulos) e Montserrat (apoio), distribuídas pelo Google Fonts.
+
+Fotografias de contexto, explicitamente identificadas no site; não representam membros nem missões do Start Resgate:
+- Larm Rmah: https://unsplash.com/photos/five-children-smiling-while-doing-peace-hand-sign-AEaTUnvneik
+- Annie Spratt: https://unsplash.com/photos/jUOkoVB7aM4
+Licença Unsplash: https://unsplash.com/license
+
+Mapa: dados geográficos Natural Earth, domínio público, escala 1:110m.
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson
+
+Conteúdo oficial pendente: nomes/retratos da equipe, galeria e vídeos. Inserir em dist/content.js; campos de texto podem usar objetos {pt, en, es}. Regenerar páginas com node build-static.cjs.
