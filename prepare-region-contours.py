@@ -52,5 +52,5 @@ for region in ['brasil','africa','asia']:
  <path class="border-light" d="{line(main)}" pathLength="1000" stroke="#FFDD35" stroke-width="8" fill="none" stroke-linecap="round" filter="url(#glow)" opacity=".8"/>
  <path class="border-light" d="{line(main)}" pathLength="1000" stroke="#FFEA77" stroke-width="2.8" fill="none" stroke-linecap="round"/>
  </svg>'''
- Path(f'dist/assets/contour-{region}.svg').write_text(svg)
+ Path(f'public/assets/contour-{region}.svg').write_text(svg)
  print(region,len(coast),'segmentos de contorno')

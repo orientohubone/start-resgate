@@ -2,30 +2,44 @@
 
 Site institucional do projeto missionário Start Resgate, com páginas para Brasil, África e Ásia e versões em português, inglês e espanhol.
 
+## Requisitos
+
+- Node.js 18 ou mais recente
+
+O projeto não possui dependências externas de runtime ou build.
+
 ## Executar localmente
 
-O site é estático e não exige instalação de dependências JavaScript.
-
 ```sh
-python3 -m http.server 8000 --directory dist
+npm run build
+npm run dev
 ```
 
 Acesse http://localhost:8000.
 
 ## Atualizar as páginas
 
-Com Node.js instalado:
+O código editável fica em `src/`, os arquivos públicos em `public/` e `dist/` contém apenas a saída gerada para publicação.
 
 ```sh
-node build-static.cjs
+npm run build
 ```
 
-- `dist/render.js`: estrutura da página inicial.
-- `dist/content.js`: missionários, galeria e vídeos.
-- `dist/i18n.js`: traduções da página inicial.
+- `src/js/render.js`: estrutura da página inicial.
+- `src/js/content.js`: missionários, galeria e vídeos.
+- `src/js/i18n.js`: traduções da página inicial.
 - `create-regions.cjs`: geração das páginas regionais nos três idiomas.
-- `dist/style.css` e `dist/regions.css`: estilos.
+- `src/css/style.css` e `src/css/regions.css`: estilos.
+- `public/assets/`: imagens, fontes e mapas distribuídos sem transformação.
 - `prepare-map.py` e `prepare-region-contours.py`: geração dos mapas SVG a partir de `source-data/world-countries.geojson`.
+
+Antes de publicar, execute:
+
+```sh
+npm run check
+```
+
+Esse comando recria `dist/`, valida as traduções e confere as referências locais das páginas HTML.
 
 ## Hospedagem
 

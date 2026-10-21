@@ -1,5 +1,5 @@
 import json,pathlib,html
-root=pathlib.Path(__file__).parent/'dist/assets'
+root=pathlib.Path(__file__).parent/'public/assets'
 geo=json.loads((pathlib.Path(__file__).parent/'source-data/world-countries.geojson').read_text())
 def xy(p):return (p[0]+180)*3,(85-p[1])*3
 features=[]
