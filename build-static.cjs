@@ -7,15 +7,23 @@ fs.rmSync(root,{recursive:true,force:true});
 fs.mkdirSync(root,{recursive:true});
 fs.cpSync(publicDir,root,{recursive:true});
 fs.cpSync(path.join(source,'css'),root,{recursive:true});
-for(const file of ['app.js','content.js','i18n.js','icons.js','region-app.js']){
+for(const file of ['app.js','content.js','i18n.js','icons.js','region-app.js','navigation.js']){
  fs.copyFileSync(path.join(source,'js',file),path.join(root,file));
 }
 
-const ctx={window:{},URL,Date};vm.createContext(ctx);for(const file of ['i18n.js','content.js','icons.js','render.js'])vm.runInContext(fs.readFileSync(path.join(source,'js',file),'utf8'),ctx);
-for(const lang of ['pt','en','es']){
+const ctx={window:{},URL,Date};vm.createContext(ctx);for(const file of ['locales.js','i18n.js','content.js','icons.js','render.js'])vm.runInContext(fs.readFileSync(path.join(source,'js',file),'utf8'),ctx);
+// Reaproveita a geometria do mapa existente sem exigir Python para o build.
+const baseMap=fs.readFileSync(path.join(publicDir,'assets','map-en.svg'),'utf8');
+for(const {code} of ctx.window.SITE_LANGUAGES){
+ const t=ctx.window.TRANSLATIONS[code];
+ const map=baseMap.replace(/(<title[^>]*>)[^<]*(<\/title>)/,`$1${t.mapTitle}$2`)
+  .replace(/>Brazil</g,`>${t.brazil}<`).replace(/>Africa</g,`>${t.africa}<`).replace(/>Asia</g,`>${t.asia}<`);
+ fs.writeFileSync(path.join(root,'assets',`map-${code}.svg`),map);
+}
+for(const lang of ctx.window.SITE_LANGUAGES.map(item=>item.code)){
  const t=ctx.window.TRANSLATIONS[lang],keys=Object.keys(ctx.window.TRANSLATIONS.pt);if(keys.some(k=>!t[k])||Object.keys(t).length!==keys.length)throw Error('Tradução incompleta: '+lang);
  const pathname=lang==='pt'?'/':'/'+lang+'/';const origin='https://start-resgate.fersouluramal.chatgpt.site';
- const html=`<!doctype html><html lang="${lang==='pt'?'pt-BR':lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${t.description}"><meta name="theme-color" content="#111111"><title>${t.title}</title><link rel="canonical" href="${origin+pathname}"><link rel="alternate" hreflang="pt-BR" href="${origin}/"><link rel="alternate" hreflang="en" href="${origin}/en/"><link rel="alternate" hreflang="es" href="${origin}/es/"><link rel="alternate" hreflang="x-default" href="${origin}/"><link rel="icon" href="/assets/logo-official.png"><link rel="preload" as="image" href="/assets/hero-community.jpg"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"></head><body>${ctx.window.buildPage(lang)}<script src="/content.js"></script><script src="/i18n.js"></script><script src="/app.js"></script></body></html>`;
+ const html=`<!doctype html><html lang="${lang==='pt'?'pt-BR':lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${t.description}"><meta name="theme-color" content="#111111"><title>${t.title}</title><link rel="canonical" href="${origin+pathname}">${ctx.window.SITE_LANGUAGES.map(item=>`<link rel="alternate" hreflang="${item.locale}" href="${origin}${item.code==='pt'?'/':'/'+item.code+'/'}">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/"><link rel="icon" href="/assets/logo-official.png"><link rel="preload" as="image" href="/fotos/Tandaboso-kiriate-im1.jpg"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"></head><body>${ctx.window.buildPage(lang)}<script src="/content.js"></script><script src="/i18n.js"></script><script src="/app.js"></script><script src="/navigation.js"></script></body></html>`;
  const dir=lang==='pt'?root:path.join(root,lang);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
  console.log(lang+': '+keys.length+' textos traduzidos, página gerada.');
 }

@@ -3,7 +3,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..', 'dist');
-const port = Number.parseInt(process.env.PORT || '8000', 10);
+const port = Number(process.env.PORT || '8000');
+let activePort = port;
+const maxPort = Math.min(port + 20, 65535);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  console.error('PORT deve ser um número inteiro entre 1 e 65535.');
+  process.exit(1);
+}
 const host = process.env.HOST || '127.0.0.1';
 const types = {
   '.css': 'text/css; charset=utf-8',
@@ -23,7 +29,7 @@ if (!fs.existsSync(path.join(root, 'index.html'))) {
   process.exit(1);
 }
 
-http.createServer((request, response) => {
+const server = http.createServer((request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
   let file = path.resolve(root, `.${pathname}`);
   if (!file.startsWith(`${root}${path.sep}`) && file !== root) {
@@ -47,6 +53,21 @@ http.createServer((request, response) => {
     if (request.method === 'HEAD') response.end();
     else fs.createReadStream(file).pipe(response);
   });
-}).listen(port, host, () => {
-  console.log(`Start Resgate disponível em http://${host}:${port}`);
 });
+
+server.on('error', error => {
+  if (error.code === 'EADDRINUSE' && activePort < maxPort) {
+    console.log(`Porta ${activePort} ocupada; tentando ${activePort + 1}...`);
+    activePort += 1;
+    server.listen(activePort, host);
+    return;
+  }
+  console.error(`Não foi possível iniciar o servidor em ${host}:${activePort}: ${error.message}`);
+  process.exitCode = 1;
+});
+
+server.on('listening', () => {
+  console.log(`Start Resgate disponível em http://${host}:${activePort}`);
+});
+
+server.listen(activePort, host);

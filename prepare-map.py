@@ -14,8 +14,8 @@ for index,f in enumerate(geo['features']):
    coords=[xy(p) for p in ring];rings.append('M'+'L'.join(f'{x:.1f},{y:.1f}' for x,y in coords)+'Z')
   motion=f' class="expansion-country" style="animation-delay:-{(index*0.73)%12:.2f}s"' if fill=='#deded9' else ''
   features.append(f'<path d="{"".join(rings)}" fill="{fill}"{motion}/>')
-labels={'pt':['Brasil','África','Ásia'],'en':['Brazil','Africa','Asia'],'es':['Brasil','África','Asia']}
-titles={'pt':'Conexões missionárias do Start Resgate','en':'Start Resgate missionary connections','es':'Conexiones misioneras de Start Resgate'}
+labels={'pt':['Brasil','África','Ásia'],'en':['Brazil','Africa','Asia'],'es':['Brasil','África','Asia'],'fr':['Brésil','Afrique','Asie'],'sw':['Brazili','Afrika','Asia']}
+titles={'pt':'Conexões missionárias do Start Resgate','en':'Start Resgate missionary connections','es':'Conexiones misioneras de Start Resgate','fr':'Les liens missionnaires de Start Resgate','sw':'Mahusiano ya misheni ya Start Resgate'}
 b=xy([-50,-15]);a=xy([22,0]);s=xy([90,30])
 for lang,names in labels.items():
  svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" aria-labelledby="title"><title id="title">{titles[lang]}</title><style>
@@ -35,4 +35,4 @@ for lang,names in labels.items():
  for (x,y),label in zip([b,a,s],names):
   svg+=f'<circle cx="{x}" cy="{y}" r="14" fill="#111" opacity=".10"/><circle cx="{x}" cy="{y}" r="6" fill="#111" stroke="white" stroke-width="2"/><rect x="{x-44}" y="{y+18}" width="88" height="32" rx="3" fill="#111"/><text x="{x}" y="{y+40}" fill="white" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="600">{label}</text>'
  svg+='</svg>';(root/f'map-{lang}.svg').write_text(svg)
-print('Mapas geográficos preparados em três idiomas.')
+print('Mapas geográficos preparados em cinco idiomas.')

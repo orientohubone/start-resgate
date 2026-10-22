@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {spawnSync} = require('node:child_process');
+const vm = require('node:vm');
 
 const projectRoot = path.resolve(__dirname, '..');
 const build = spawnSync(process.execPath, ['build-static.cjs'], {cwd: projectRoot, stdio: 'inherit'});
@@ -16,6 +17,41 @@ const visit = directory => {
   }
 };
 visit(dist);
+
+// A troca de idioma deve manter a página regional em qualquer versão.
+const context = {window: {}};
+for (const file of ['locales.js', 'i18n.js', 'content.js']) {
+  vm.runInNewContext(fs.readFileSync(path.join(projectRoot, 'src', 'js', file), 'utf8'), context);
+}
+const languages = context.window.SITE_LANGUAGES;
+for (const language of languages) {
+  const prefix = language.code === 'pt' ? '' : `${language.code}/`;
+  for (const region of ['', 'brasil/', 'africa/', 'asia/']) {
+    const file = path.join(dist, prefix, region, 'index.html');
+    const html = fs.readFileSync(file, 'utf8');
+    if (html.includes('undefined') || !html.includes(`<html lang="${language.locale}">`)) {
+      throw new Error(`Idioma ou conteúdo inválido: ${prefix}${region}`);
+    }
+    for (const target of languages) {
+      const href = `/${target.code === 'pt' ? '' : `${target.code}/`}${region}`;
+      const link = html.match(new RegExp(`<a class="language-option" data-language="${target.code}"[^>]*>`));
+      if (!link || !link[0].includes(`href="${href}"`)) {
+        throw new Error(`Troca de idioma inválida: ${prefix}${region} -> ${href}`);
+      }
+    }
+    if (!html.includes(`hreflang="${language.locale}"`)) throw new Error(`hreflang ausente: ${prefix}${region}`);
+  }
+  for (const album of context.window.START_RESGATE.albums) {
+    for (const field of ['title', 'story']) {
+      if (!album[field][language.code]) throw new Error(`Álbum sem ${field} em ${language.code}`);
+    }
+    for (const photo of album.photos) {
+      for (const field of ['caption', 'title', 'reflection', 'alt']) {
+        if (!photo[field][language.code]) throw new Error(`Foto sem ${field} em ${language.code}: ${photo.photo}`);
+      }
+    }
+  }
+}
 
 const missing = [];
 for (const htmlFile of htmlFiles) {

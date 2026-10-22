@@ -15,15 +15,6 @@
     });
   }
 
-  const languageSelect = document.getElementById('language');
-  if (languageSelect) {
-    languageSelect.addEventListener('change', (event) => {
-      const selectedValue = event.target.value;
-      const basePath = selectedValue === 'pt' ? '/' : `/${selectedValue}/`;
-      location.href = `${basePath}${location.hash}`;
-    });
-  }
-
   let toastTimer;
 
   function toast(text) {
@@ -79,6 +70,7 @@
   const lightbox = document.getElementById('lightbox');
   const photos = Array.isArray(window.START_RESGATE?.gallery) ? window.START_RESGATE.gallery : [];
   let currentPhotoIndex = 0;
+  const localText = value => typeof value === 'object' && value ? (value[lang] || value.pt || '') : (value || '');
 
   function getPhotoCaption(photo) {
     if (!photo) {
@@ -101,16 +93,26 @@
     const photo = photos[currentPhotoIndex];
     const caption = getPhotoCaption(photo);
 
-    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxImage = document.getElementById('full-photo');
     if (lightboxImage) {
-      lightboxImage.src = photo.src;
-      lightboxImage.alt = caption;
+      lightboxImage.src = photo.photo;
+      lightboxImage.alt = localText(photo.alt) || caption;
     }
 
-    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCaption = document.getElementById('photo-caption');
     if (lightboxCaption) {
       lightboxCaption.textContent = caption;
     }
+    document.getElementById('photo-count').textContent = `${currentPhotoIndex + 1} / ${photos.length}`;
+    const album = window.START_RESGATE.albums.find(item => item.photos.includes(photo));
+    document.getElementById('lightbox-album-title').textContent = localText(album?.title) || t.fullGallery;
+    document.getElementById('photo-title').textContent = localText(photo.title) || caption;
+    document.getElementById('photo-reflection').textContent = localText(photo.reflection);
+    document.querySelectorAll('[data-thumb]').forEach(button => {
+      const selected = Number(button.dataset.thumb) === currentPhotoIndex;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
   }
 
   function openPhoto(index) {
@@ -118,6 +120,7 @@
 
     if (lightbox && !lightbox.open) {
       lightbox.showModal();
+      document.documentElement.classList.add('photo-modal-open');
     }
   }
 
@@ -127,6 +130,29 @@
 
   document.querySelectorAll('[data-thumb]').forEach((button) => {
     button.addEventListener('click', () => showPhoto(Number(button.dataset.thumb)));
+  });
+
+  document.querySelectorAll('[data-album-preview]').forEach(button => {
+    button.addEventListener('click', () => {
+      const photoIndex = Number(button.dataset.albumPreview);
+      const photo = photos[photoIndex];
+      const album = button.closest('.photo-album');
+      const cover = album.querySelector('.album-cover');
+      cover.dataset.photo = String(photoIndex);
+      cover.querySelector('img').src = photo.photo;
+      cover.querySelector('img').alt = localText(photo.alt) || getPhotoCaption(photo);
+      album.querySelectorAll('[data-album-preview]').forEach(thumb => {
+        thumb.setAttribute('aria-pressed', String(thumb === button));
+      });
+    });
+  });
+
+  document.addEventListener('keydown', event => {
+    if (!lightbox?.open) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPhoto(currentPhotoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
   });
 
   const photoPrevButton = document.getElementById('photo-prev');
@@ -140,16 +166,24 @@
   }
 
   const closeLightboxButton = document.getElementById('close-lightbox');
+  lightbox?.addEventListener('close', () => document.documentElement.classList.remove('photo-modal-open'));
+  lightbox?.addEventListener('click', event => {
+    if (event.target !== lightbox) return;
+    const bounds = lightbox.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) lightbox.close();
+  });
+  document.querySelector('.lightbox-support')?.addEventListener('click', () => lightbox.close());
   if (closeLightboxButton && lightbox) {
     closeLightboxButton.addEventListener('click', () => lightbox.close());
   }
 
   const galleryTrack = document.getElementById('gallery-track');
+  document.getElementById('open-gallery')?.addEventListener('click', () => openPhoto(0));
   if (galleryTrack) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function moveGallery(direction) {
-      const firstCard = galleryTrack.querySelector('.gallery-card');
+      const firstCard = galleryTrack.querySelector('.gallery-photo');
       if (!firstCard) {
         return;
       }
@@ -163,11 +197,11 @@
       });
     }
 
-    document.querySelectorAll('[data-gallery-move="prev"]').forEach((button) => {
+    document.querySelectorAll('#gallery-prev').forEach((button) => {
       button.addEventListener('click', () => moveGallery(-1));
     });
 
-    document.querySelectorAll('[data-gallery-move="next"]').forEach((button) => {
+    document.querySelectorAll('#gallery-next').forEach((button) => {
       button.addEventListener('click', () => moveGallery(1));
     });
   }

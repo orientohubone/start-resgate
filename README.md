@@ -1,6 +1,6 @@
 # Start Resgate
 
-Site institucional do projeto missionário Start Resgate, com páginas para Brasil, África e Ásia e versões em português, inglês e espanhol.
+Site institucional do projeto missionário Start Resgate, com páginas para Brasil, África e Ásia e versões em português, inglês, espanhol, francês e suaíli (Kiswahili).
 
 ## Requisitos
 
@@ -17,6 +17,9 @@ npm run dev
 
 Acesse http://localhost:8000.
 
+Se a porta 8000 estiver ocupada, o servidor tenta automaticamente as próximas
+20 portas. Abra o endereço exibido no terminal.
+
 ## Atualizar as páginas
 
 O código editável fica em `src/`, os arquivos públicos em `public/` e `dist/` contém apenas a saída gerada para publicação.
@@ -28,10 +31,24 @@ npm run build
 - `src/js/render.js`: estrutura da página inicial.
 - `src/js/content.js`: missionários, galeria e vídeos.
 - `src/js/i18n.js`: traduções da página inicial.
-- `create-regions.cjs`: geração das páginas regionais nos três idiomas.
+- `src/js/locales.js`: idiomas disponíveis, ícones e textos complementares.
+- `src/data/regions-locales.cjs`: traduções regionais de francês e suaíli.
+- `create-regions.cjs`: geração das páginas regionais nos cinco idiomas.
 - `src/css/style.css` e `src/css/regions.css`: estilos.
 - `public/assets/`: imagens, fontes e mapas distribuídos sem transformação.
 - `prepare-map.py` e `prepare-region-contours.py`: geração dos mapas SVG a partir de `source-data/world-countries.geojson`.
+
+### Adicionar uma sequência de fotos
+
+Coloque as imagens em uma pasta dentro de `public/fotos/`. Em `src/js/content.js`,
+adicione um item à lista `albums`, com `id` único, `title`, `story` e `photos`.
+Cada foto usa `photo` (caminho público, como `/fotos/nova-sequencia/01.jpg`) e
+`caption`. Título, relato e legenda aceitam objetos com `pt`, `en`, `es`, `fr` e `sw`.
+Cada foto também pode ter `title` (frase de destaque), `reflection` (percepção)
+e `alt` (descrição visual acessível), nos mesmos cinco idiomas. Esses campos
+alimentam a apresentação ampliada da foto.
+A ordem dos álbuns e das fotos no arquivo define a ordem exibida. A lista para
+ampliação é montada automaticamente. Execute `npm run build` após editar.
 
 Antes de publicar, execute:
 
@@ -40,6 +57,11 @@ npm run check
 ```
 
 Esse comando recria `dist/`, valida as traduções e confere as referências locais das páginas HTML.
+
+O seletor preserva a página regional e a âncora ao trocar de idioma. Os ícones
+usam Brasil (português), Reino Unido (inglês), Espanha (espanhol), França
+(francês) e Tanzânia (suaíli). O nome do idioma permanece visível no menu.
+Os mapas são localizados pelo build Node, sem exigir Python para executar o site.
 
 ## Hospedagem
 
