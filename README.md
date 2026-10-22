@@ -50,6 +50,13 @@ alimentam a apresentação ampliada da foto.
 A ordem dos álbuns e das fotos no arquivo define a ordem exibida. A lista para
 ampliação é montada automaticamente. Execute `npm run build` após editar.
 
+Na home, a galeria alterna automaticamente as fotos do destaque selecionado a cada
+5 segundos, inclusive após mudar de destaque, sem botão de reprodução.
+Setas, indicadores e gestos permitem navegar. A reprodução respeita movimento
+reduzido e pausa enquanto a foto recebe hover ou foco, fora da tela, com a aba
+oculta ou com o modal aberto. Ao sair dessas condições, retoma sozinha. Use `npm test`
+para verificar os controles do carrossel.
+
 Antes de publicar, execute:
 
 ```sh

@@ -215,16 +215,181 @@ window.START_RESGATE = {
             "fr": "Photographie de plaies visibles sur la tête d’un enfant.",
             "sw": "Picha ya vidonda vinavyoonekana kichwani mwa mtoto."
           }
+        },
+        {
+          "photo": "/fotos/veiculo-africa.jpg",
+          "caption": {
+            "pt": "Chegada à África · Nosso transporte pelas aldeias",
+            "en": "Arrival in Africa · Our transport between villages",
+            "es": "Llegada a África · Nuestro transporte por las aldeas",
+            "fr": "Arrivée en Afrique · Notre transport entre les villages",
+            "sw": "Kuwasili Afrika · Usafiri wetu kati ya vijiji"
+          },
+          "title": {
+            "pt": "Tatu missionário",
+            "en": "The missionary armadillo",
+            "es": "El armadillo misionero",
+            "fr": "Le tatou missionnaire",
+            "sw": "Kakakuona wa misheni"
+          },
+          "reflection": {
+            "pt": "Essa era nossa condução que percorriamos pelas aldeias, espremidos junto com os sacos de milho que levavamos para alimenta-los. Eu apelidei essa van de tatu missionário, porque subia até barranco e atravessava pequenos rios cheios de pedras. Andávamos uns 300km ou mais de uma aldeia para outra, o calor é intenso",
+            "en": "This was the vehicle we used to travel through the villages, squeezed in alongside the sacks of corn we brought to feed them. I nicknamed this van the missionary armadillo because it could climb steep banks and cross small rivers full of rocks. We would travel about 300 km or more from one village to another; the heat is intense.",
+            "es": "Este era el vehículo con el que recorríamos las aldeas, apretados junto a los sacos de maíz que llevábamos para alimentarlos. Apodé a esta furgoneta el armadillo misionero porque subía hasta los barrancos y cruzaba pequeños ríos llenos de piedras. Recorríamos unos 300 km o más de una aldea a otra; el calor es intenso.",
+            "fr": "C’était notre véhicule pour parcourir les villages, serrés contre les sacs de maïs que nous apportions pour les nourrir. J’avais surnommé ce minibus le tatou missionnaire, car il grimpait même les talus et traversait de petites rivières pleines de pierres. Nous parcourions environ 300 km ou plus d’un village à l’autre ; la chaleur est intense.",
+            "sw": "Hili lilikuwa gari letu la kusafiri vijijini, tukiwa tumebanwa pamoja na magunia ya mahindi tuliyopeleka kuwalisha. Nililipa jina la kakakuona wa misheni kwa sababu lilipanda hata kingo zenye mteremko mkali na kuvuka mito midogo iliyojaa mawe. Tulisafiri takriban kilomita 300 au zaidi kutoka kijiji kimoja hadi kingine; joto ni kali."
+          },
+          "alt": {
+            "pt": "Van branca com portas abertas e bancos azuis em uma estrada de terra.",
+            "en": "A white van with open doors and blue seats on a dirt road.",
+            "es": "Furgoneta blanca con las puertas abiertas y asientos azules en un camino de tierra.",
+            "fr": "Minibus blanc aux portes ouvertes et aux sièges bleus sur un chemin de terre.",
+            "sw": "Gari jeupe lenye milango iliyo wazi na viti vya bluu kwenye barabara ya udongo."
+          }
+        },
+        {
+          "photo": "/fotos/canoa-im1.jpg",
+          "sequence": "canoa",
+          "title": {
+            "pt": "De canoa até as aldeias",
+            "en": "By canoe to the villages",
+            "es": "En canoa hasta las aldeas",
+            "fr": "En pirogue vers les villages",
+            "sw": "Kwa mtumbwi hadi vijijini"
+          },
+          "reflection": {
+            "pt": "Tem aldeias como Tandaboso, kiriate,  temos que andar umas 3 horas de Van, depois deixamos a Van e pegamos uma canoa e seguimos os restantes do percurso a pé por uns 20km por trilhas e milharal para chegar. Mas sempre vale a pena, quando chegamos somos recebidos com muita alegria e crianças louvando a Deus por nossa chegada.",
+            "en": "To reach villages such as Tandaboso and Kiriate, we have to travel for about three hours by van. Then we leave the van, take a canoe and walk the rest of the way, about 20 km along trails and through cornfields. But it is always worth it: when we arrive, we are welcomed with great joy and children, praising God for our arrival.",
+            "es": "Para llegar a aldeas como Tandaboso y Kiriate, tenemos que viajar unas tres horas en furgoneta. Después la dejamos, tomamos una canoa y seguimos el resto del recorrido a pie, unos 20 km por senderos y maizales. Pero siempre vale la pena: al llegar nos reciben con mucha alegría y niños, alabando a Dios por nuestra llegada.",
+            "fr": "Pour rejoindre des villages comme Tandaboso et Kiriate, nous devons voyager environ trois heures en minibus. Puis nous le laissons, prenons une pirogue et parcourons le reste du trajet à pied, environ 20 km par des sentiers et à travers des champs de maïs. Mais cela en vaut toujours la peine : à notre arrivée, nous sommes accueillis avec beaucoup de joie et des enfants, en louant Dieu pour notre venue.",
+            "sw": "Kufika vijiji kama Tandaboso na Kiriate, tunasafiri kwa gari kwa takriban saa tatu. Kisha tunaacha gari, tunapanda mtumbwi na kuendelea na sehemu iliyobaki kwa miguu, takriban kilomita 20 kwenye vijia na mashamba ya mahindi. Lakini daima inafaa: tunapofika, tunapokelewa kwa furaha kubwa na watoto, wakimsifu Mungu kwa kuwasili kwetu."
+          },
+          "caption": {
+            "pt": "Travessia de canoa · Registro 1 de 2",
+            "en": "Canoe crossing · Photo 1 of 2",
+            "es": "Travesía en canoa · Foto 1 de 2",
+            "fr": "Traversée en pirogue · Photo 1 sur 2",
+            "sw": "Kuvuka kwa mtumbwi · Picha 1 kati ya 2"
+          },
+          "alt": {
+            "pt": "Grupo em uma canoa de madeira, com um homem conduzindo a travessia junto à vegetação da margem.",
+            "en": "A group in a wooden canoe, with a man guiding the crossing near vegetation on the riverbank.",
+            "es": "Grupo en una canoa de madera, con un hombre guiando la travesía junto a la vegetación de la orilla.",
+            "fr": "Un groupe dans une pirogue en bois, guidée par un homme près de la végétation de la rive.",
+            "sw": "Kundi katika mtumbwi wa mbao, huku mwanamume akiongoza safari karibu na mimea ya ukingoni."
+          }
+        },
+        {
+          "photo": "/fotos/canoa-im2.jpg",
+          "sequence": "canoa",
+          "title": {
+            "pt": "De canoa até as aldeias",
+            "en": "By canoe to the villages",
+            "es": "En canoa hasta las aldeas",
+            "fr": "En pirogue vers les villages",
+            "sw": "Kwa mtumbwi hadi vijijini"
+          },
+          "reflection": {
+            "pt": "Tem aldeias como Tandaboso, kiriate,  temos que andar umas 3 horas de Van, depois deixamos a Van e pegamos uma canoa e seguimos os restantes do percurso a pé por uns 20km por trilhas e milharal para chegar. Mas sempre vale a pena, quando chegamos somos recebidos com muita alegria e crianças louvando a Deus por nossa chegada.",
+            "en": "To reach villages such as Tandaboso and Kiriate, we have to travel for about three hours by van. Then we leave the van, take a canoe and walk the rest of the way, about 20 km along trails and through cornfields. But it is always worth it: when we arrive, we are welcomed with great joy and children, praising God for our arrival.",
+            "es": "Para llegar a aldeas como Tandaboso y Kiriate, tenemos que viajar unas tres horas en furgoneta. Después la dejamos, tomamos una canoa y seguimos el resto del recorrido a pie, unos 20 km por senderos y maizales. Pero siempre vale la pena: al llegar nos reciben con mucha alegría y niños, alabando a Dios por nuestra llegada.",
+            "fr": "Pour rejoindre des villages comme Tandaboso et Kiriate, nous devons voyager environ trois heures en minibus. Puis nous le laissons, prenons une pirogue et parcourons le reste du trajet à pied, environ 20 km par des sentiers et à travers des champs de maïs. Mais cela en vaut toujours la peine : à notre arrivée, nous sommes accueillis avec beaucoup de joie et des enfants, en louant Dieu pour notre venue.",
+            "sw": "Kufika vijiji kama Tandaboso na Kiriate, tunasafiri kwa gari kwa takriban saa tatu. Kisha tunaacha gari, tunapanda mtumbwi na kuendelea na sehemu iliyobaki kwa miguu, takriban kilomita 20 kwenye vijia na mashamba ya mahindi. Lakini daima inafaa: tunapofika, tunapokelewa kwa furaha kubwa na watoto, wakimsifu Mungu kwa kuwasili kwetu."
+          },
+          "caption": {
+            "pt": "Travessia de canoa · Registro 2 de 2",
+            "en": "Canoe crossing · Photo 2 of 2",
+            "es": "Travesía en canoa · Foto 2 de 2",
+            "fr": "Traversée en pirogue · Photo 2 sur 2",
+            "sw": "Kuvuka kwa mtumbwi · Picha 2 kati ya 2"
+          },
+          "alt": {
+            "pt": "Pessoas atravessando um rio em uma canoa azul, próxima à margem com vegetação.",
+            "en": "People crossing a river in a blue canoe near a bank covered in vegetation.",
+            "es": "Personas cruzando un río en una canoa azul cerca de una orilla con vegetación.",
+            "fr": "Des personnes traversant une rivière dans une pirogue bleue près d’une rive végétalisée.",
+            "sw": "Watu wakivuka mto katika mtumbwi wa bluu karibu na ukingo wenye mimea."
+          }
+        },
+        {
+          "photo": "/fotos/Tandaboso-kiriate-im1.jpg",
+          "sequence": "canoa",
+          "title": {
+            "pt": "De canoa até as aldeias",
+            "en": "By canoe to the villages",
+            "es": "En canoa hasta las aldeas",
+            "fr": "En pirogue vers les villages",
+            "sw": "Kwa mtumbwi hadi vijijini"
+          },
+          "reflection": {
+            "pt": "Tem aldeias como Tandaboso, kiriate,  temos que andar umas 3 horas de Van, depois deixamos a Van e pegamos uma canoa e seguimos os restantes do percurso a pé por uns 20km por trilhas e milharal para chegar. Mas sempre vale a pena, quando chegamos somos recebidos com muita alegria e crianças louvando a Deus por nossa chegada.",
+            "en": "To reach villages such as Tandaboso and Kiriate, we have to travel for about three hours by van. Then we leave the van, take a canoe and walk the rest of the way, about 20 km along trails and through cornfields. But it is always worth it: when we arrive, we are welcomed with great joy and children, praising God for our arrival.",
+            "es": "Para llegar a aldeas como Tandaboso y Kiriate, tenemos que viajar unas tres horas en furgoneta. Después la dejamos, tomamos una canoa y seguimos el resto del recorrido a pie, unos 20 km por senderos y maizales. Pero siempre vale la pena: al llegar nos reciben con mucha alegría y niños, alabando a Dios por nuestra llegada.",
+            "fr": "Pour rejoindre des villages comme Tandaboso et Kiriate, nous devons voyager environ trois heures en minibus. Puis nous le laissons, prenons une pirogue et parcourons le reste du trajet à pied, environ 20 km par des sentiers et à travers des champs de maïs. Mais cela en vaut toujours la peine : à notre arrivée, nous sommes accueillis avec beaucoup de joie et des enfants, en louant Dieu pour notre venue.",
+            "sw": "Kufika vijiji kama Tandaboso na Kiriate, tunasafiri kwa gari kwa takriban saa tatu. Kisha tunaacha gari, tunapanda mtumbwi na kuendelea na sehemu iliyobaki kwa miguu, takriban kilomita 20 kwenye vijia na mashamba ya mahindi. Lakini daima inafaa: tunapofika, tunapokelewa kwa furaha kubwa na watoto, wakimsifu Mungu kwa kuwasili kwetu."
+          },
+          "caption": {
+            "pt": "Chegada a Tandaboso / Kiriate · Registro 1",
+            "en": "Arrival in Tandaboso / Kiriate · Photo 1",
+            "es": "Llegada a Tandaboso / Kiriate · Foto 1",
+            "fr": "Arrivée à Tandaboso / Kiriate · Photo 1",
+            "sw": "Kuwasili Tandaboso / Kiriate · Picha 1"
+          },
+          "alt": {
+            "pt": "Crianças reunidas ao ar livre, sorrindo e acenando para a câmera.",
+            "en": "Children gathered outdoors, smiling and waving at the camera.",
+            "es": "Niños reunidos al aire libre, sonriendo y saludando a la cámara.",
+            "fr": "Des enfants réunis en plein air, souriant et saluant la caméra.",
+            "sw": "Watoto wamekusanyika nje, wakitabasamu na kupungia kamera mikono."
+          }
+        },
+        {
+          "photo": "/fotos/Tandaboso-kiriate-im2.jpg",
+          "sequence": "canoa",
+          "title": {
+            "pt": "De canoa até as aldeias",
+            "en": "By canoe to the villages",
+            "es": "En canoa hasta las aldeas",
+            "fr": "En pirogue vers les villages",
+            "sw": "Kwa mtumbwi hadi vijijini"
+          },
+          "reflection": {
+            "pt": "Tem aldeias como Tandaboso, kiriate,  temos que andar umas 3 horas de Van, depois deixamos a Van e pegamos uma canoa e seguimos os restantes do percurso a pé por uns 20km por trilhas e milharal para chegar. Mas sempre vale a pena, quando chegamos somos recebidos com muita alegria e crianças louvando a Deus por nossa chegada.",
+            "en": "To reach villages such as Tandaboso and Kiriate, we have to travel for about three hours by van. Then we leave the van, take a canoe and walk the rest of the way, about 20 km along trails and through cornfields. But it is always worth it: when we arrive, we are welcomed with great joy and children, praising God for our arrival.",
+            "es": "Para llegar a aldeas como Tandaboso y Kiriate, tenemos que viajar unas tres horas en furgoneta. Después la dejamos, tomamos una canoa y seguimos el resto del recorrido a pie, unos 20 km por senderos y maizales. Pero siempre vale la pena: al llegar nos reciben con mucha alegría y niños, alabando a Dios por nuestra llegada.",
+            "fr": "Pour rejoindre des villages comme Tandaboso et Kiriate, nous devons voyager environ trois heures en minibus. Puis nous le laissons, prenons une pirogue et parcourons le reste du trajet à pied, environ 20 km par des sentiers et à travers des champs de maïs. Mais cela en vaut toujours la peine : à notre arrivée, nous sommes accueillis avec beaucoup de joie et des enfants, en louant Dieu pour notre venue.",
+            "sw": "Kufika vijiji kama Tandaboso na Kiriate, tunasafiri kwa gari kwa takriban saa tatu. Kisha tunaacha gari, tunapanda mtumbwi na kuendelea na sehemu iliyobaki kwa miguu, takriban kilomita 20 kwenye vijia na mashamba ya mahindi. Lakini daima inafaa: tunapofika, tunapokelewa kwa furaha kubwa na watoto, wakimsifu Mungu kwa kuwasili kwetu."
+          },
+          "caption": {
+            "pt": "Chegada a Tandaboso / Kiriate · Registro 2",
+            "en": "Arrival in Tandaboso / Kiriate · Photo 2",
+            "es": "Llegada a Tandaboso / Kiriate · Foto 2",
+            "fr": "Arrivée à Tandaboso / Kiriate · Photo 2",
+            "sw": "Kuwasili Tandaboso / Kiriate · Picha 2"
+          },
+          "alt": {
+            "pt": "Equipe do projeto e crianças reunidas, sorrindo e acenando em uma foto de grupo.",
+            "en": "Project team members and children gathered, smiling and waving in a group photograph.",
+            "es": "Integrantes del proyecto y niños reunidos, sonriendo y saludando en una foto de grupo.",
+            "fr": "Des membres du projet et des enfants réunis, souriant et saluant sur une photo de groupe.",
+            "sw": "Washiriki wa mradi na watoto wakiwa pamoja, wakitabasamu na kupunga mikono katika picha ya pamoja."
+          }
         }
       ],
-      "featuredPhoto": "/fotos/chegada-africa/africa-im5.jpg",
       "featuredLabel": {
         "pt": "Relato de campo",
         "en": "From the field",
         "es": "Relato desde el campo",
         "fr": "Récit de terrain",
         "sw": "Simulizi kutoka eneo la misheni"
-      }
+      },
+      "coverPhoto": "/fotos/canoa-im1.jpg",
+      "highlightedPhotos": [
+        "/fotos/chegada-africa/africa-im1.jpg",
+        "/fotos/chegada-africa/africa-im5.jpg",
+        "/fotos/veiculo-africa.jpg",
+        "/fotos/canoa-im1.jpg"
+      ]
     }
   ]
 };

@@ -132,19 +132,132 @@
     button.addEventListener('click', () => showPhoto(Number(button.dataset.thumb)));
   });
 
-  document.querySelectorAll('[data-album-preview]').forEach(button => {
-    button.addEventListener('click', () => {
-      const photoIndex = Number(button.dataset.albumPreview);
-      const photo = photos[photoIndex];
-      const album = button.closest('.photo-album');
-      const cover = album.querySelector('.album-cover');
-      cover.dataset.photo = String(photoIndex);
-      cover.querySelector('img').src = photo.photo;
-      cover.querySelector('img').alt = localText(photo.alt) || getPhotoCaption(photo);
-      album.querySelectorAll('[data-album-preview]').forEach(thumb => {
-        thumb.setAttribute('aria-pressed', String(thumb === button));
+  document.querySelectorAll('.unified-album').forEach((album, index) => {
+    const albumData = window.START_RESGATE.albums[index];
+    const offset = window.START_RESGATE.albums.slice(0, index).reduce((sum, item) => sum + item.photos.length, 0);
+    const cover = album.querySelector('.album-cover');
+    const stage = album.querySelector('.album-stage');
+    const image = cover.querySelector('img');
+    const dots = album.querySelector('.album-dots');
+    const previous = album.querySelector('[data-album-prev]');
+    const next = album.querySelector('[data-album-next]');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let selected = Number(cover.dataset.photo) - offset;
+    let sequence = [];
+    let hovered = false;
+    let focused = false;
+    let visible = !('IntersectionObserver' in window);
+    let timer;
+
+    function sequenceFor(photoIndex) {
+      const photo = albumData.photos[photoIndex];
+      if (photo.sequence) return albumData.photos.map((item, i) => item.sequence === photo.sequence ? i : -1).filter(i => i >= 0);
+      const starts = (albumData.highlightedPhotos || []).map(src => albumData.photos.findIndex(item => item.photo === src)).filter(i => i >= 0).sort((a, b) => a - b);
+      const start = starts.filter(i => i <= photoIndex).pop() ?? 0;
+      const end = starts.find(i => i > photoIndex) ?? albumData.photos.length;
+      return Array.from({length: end - start}, (_, i) => start + i);
+    }
+
+    function schedule() {
+      clearInterval(timer);
+      const running = !motion.matches && !hovered && !focused && visible && !document.hidden && !lightbox?.open && sequence.length > 1;
+      if (running) timer = setInterval(() => {
+        if (lightbox?.open || document.hidden) { schedule(); return; }
+        advance(1, false);
+      }, 5000);
+    }
+
+    function renderDots() {
+      dots.replaceChildren();
+      sequence.forEach((photoIndex, position) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `${t.enlarge}: ${position + 1} / ${sequence.length}`);
+        dot.addEventListener('click', () => select(photoIndex, true));
+        dots.appendChild(dot);
       });
+    }
+
+    function select(photoIndex, manual = false, changeSequence = false) {
+      if (changeSequence) {
+        sequence = sequenceFor(photoIndex);
+        renderDots();
+      }
+      selected = photoIndex;
+      const photo = albumData.photos[selected];
+      cover.dataset.photo = String(offset + selected);
+      cover.setAttribute('aria-label', `${t.enlarge}: ${localText(photo.title)}`);
+      if (image.getAttribute('src') !== photo.photo) image.src = photo.photo;
+      image.alt = localText(photo.alt) || getPhotoCaption(photo);
+      album.querySelector('.album-selected-story').setAttribute('aria-live', manual ? 'polite' : 'off');
+      album.querySelector('[data-album-title]').textContent = localText(photo.title);
+      album.querySelector('[data-album-story]').textContent = localText(selected === 0 ? albumData.story : photo.reflection);
+      album.querySelector('[data-album-count]').textContent = `${selected + 1} / ${albumData.photos.length}`;
+      album.querySelector('[data-album-slide-count]').textContent = `${sequence.indexOf(selected) + 1} / ${sequence.length}`;
+      album.querySelector('.album-view').dataset.photo = String(offset + selected);
+      album.querySelectorAll('[data-album-preview]').forEach(button => {
+        button.setAttribute('aria-pressed', String(sequence.includes(Number(button.dataset.albumPreview) - offset)));
+      });
+      [...dots.children].forEach((dot, position) => dot.setAttribute('aria-pressed', String(sequence[position] === selected)));
+      previous.disabled = next.disabled = sequence.length < 2;
+      const upcoming = albumData.photos[sequence[(sequence.indexOf(selected) + 1) % sequence.length]];
+      if (upcoming) { const preload = new Image(); preload.src = upcoming.photo; }
+      schedule();
+    }
+
+    function advance(direction, manual = true) {
+      const position = (sequence.indexOf(selected) + direction + sequence.length) % sequence.length;
+      select(sequence[position], manual);
+    }
+
+    previous.addEventListener('click', () => advance(-1));
+    next.addEventListener('click', () => advance(1));
+    album.querySelectorAll('[data-album-preview]').forEach(button => {
+      button.addEventListener('click', () => select(Number(button.dataset.albumPreview) - offset, true, true));
     });
+    stage.addEventListener('mouseenter', () => { hovered = true; schedule(); });
+    stage.addEventListener('mouseleave', () => { hovered = false; schedule(); });
+    cover.addEventListener('focus', () => {
+      focused = true;
+      schedule();
+    });
+    cover.addEventListener('blur', () => { focused = false; schedule(); });
+    album.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        advance(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    let touch;
+    let suppressCoverClick = false;
+    cover.addEventListener('click', event => {
+      if (!suppressCoverClick) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressCoverClick = false;
+    }, true);
+    stage.addEventListener('touchstart', event => { touch = [event.touches[0].clientX, event.touches[0].clientY]; }, {passive:true});
+    stage.addEventListener('touchend', event => {
+      if (!touch) return;
+      const x = event.changedTouches[0].clientX - touch[0], y = event.changedTouches[0].clientY - touch[1];
+      if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)) {
+        suppressCoverClick = true;
+        advance(x < 0 ? 1 : -1);
+        setTimeout(() => { suppressCoverClick = false; }, 400);
+      }
+      touch = null;
+    });
+    document.addEventListener('visibilitychange', schedule);
+    lightbox?.addEventListener('close', schedule);
+    lightbox?.addEventListener('toggle', schedule);
+    motion.addEventListener('change', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold:0.1}).observe(album);
+    }
+    image.addEventListener('load', () => {
+      if (!motion.matches && image.animate) image.animate([{opacity:0.65},{opacity:1}], {duration:350});
+    });
+    select(selected, false, true);
   });
 
   document.addEventListener('keydown', event => {

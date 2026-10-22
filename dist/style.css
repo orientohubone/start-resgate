@@ -28,18 +28,6 @@
 
 /* Álbuns independentes: uma sequência visual e seu relato. */
 .photo-albums{display:grid;gap:64px}
-.album-chapter{display:grid;gap:24px}
-.album-field-note{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;border:1px solid #e7decd;border-radius:8px;overflow:hidden;background:#fbf5e9}
-.field-note-photo{display:block;position:relative;border:0;padding:20px;background:#eae3d5;cursor:pointer}
-.field-note-photo img{width:100%;height:340px;object-fit:contain}
-.field-note-photo>span{position:absolute;right:28px;bottom:28px;background:#111d;color:#fff;padding:5px 10px;border-radius:3px;font-size:.7rem}
-.field-note-story{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:36px 42px;border-left:4px solid var(--orange)}
-.field-note-story .eyebrow{font-size:.65rem;line-height:1.7;margin-bottom:18px}
-.field-note-story h3{font-size:clamp(1.7rem,2.7vw,2.3rem);line-height:1.15;max-width:470px}
-.field-note-story blockquote{margin:20px 0 24px}
-.field-note-story blockquote p{font-size:1rem;line-height:1.9;margin:0;color:#4f493e}
-.field-note-link{display:flex;align-items:center;gap:24px;color:#805108;border-bottom:1px solid #b9914d;padding-bottom:5px;font-size:.8rem;font-weight:600}
-@media(max-width:760px){.album-field-note{grid-template-columns:1fr}.field-note-photo img{height:300px}.field-note-story{padding:28px 24px;border-left:0;border-top:4px solid var(--orange)}.field-note-story blockquote p{font-size:.95rem}}
 .photo-album{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#f8f7f2;border:1px solid #ece9df;border-radius:8px;overflow:hidden}
 .album-visual{min-width:0;background:#eeece4;padding:18px}
 .album-cover{position:relative;display:block;width:100%;border:0;padding:0;background:#e5e2d8;overflow:hidden;border-radius:4px}
@@ -62,6 +50,42 @@
 .album-view{background:none;border:0;border-bottom:1px solid #976100;padding:4px 0;font-size:.8rem;font-weight:600;color:#754b00;text-align:left}
 @media(max-width:850px){.photo-album{grid-template-columns:1fr}.album-visual{padding:12px}.album-cover>img{max-height:65vh}.album-narrative{padding:28px}.album-narrative blockquote p{font-size:.95rem}.photo-albums{gap:36px}}
 @media(prefers-reduced-motion:reduce){.album-thumbnails>button{transition:none}}
+
+/* Uma galeria com relatos alternáveis, sem empilhar novos blocos na página. */
+.unified-album .album-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 30px 20px;background:#fff}
+.unified-album .album-heading .eyebrow{font-size:.65rem;margin-bottom:10px}
+.unified-album .album-heading h3{font-size:clamp(1.8rem,3vw,2.4rem)}
+.album-total{font-size:.75rem;color:#756c5b;white-space:nowrap}
+.album-highlights{grid-column:1/-1;display:flex;gap:10px;overflow-x:auto;padding:0 30px 24px;background:#fff;scrollbar-width:thin}
+.album-highlights>button{display:flex;align-items:center;gap:9px;flex-shrink:0;padding:9px 13px;background:#f6f4ee;color:#665a43;border:1px solid #e5decc;border-radius:5px;font-size:.75rem;line-height:1.5;text-align:left}
+.album-highlights>button>span{font-size:.6rem;opacity:.65}
+.album-highlights>button:hover{border-color:#b88622}
+.album-highlights>button[aria-pressed="true"]{background:#fff1c6;border-color:#be8c20;color:#624309;font-weight:700}
+.unified-album .album-visual{grid-column:1;grid-row:3}
+.unified-album .album-narrative{grid-column:2;grid-row:3;justify-content:center}
+.unified-album .album-cover>img{height:clamp(280px,32vw,420px);aspect-ratio:4/3;object-fit:contain}
+.unified-album .album-thumbnails{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:6px}
+.unified-album .album-thumbnails>button{flex:0 0 calc((100% - 50px)/6);min-width:64px;scroll-snap-align:start}
+.album-selected-story h4{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15;letter-spacing:-.5px}
+.unified-album .album-narrative .eyebrow{font-size:.65rem;margin-bottom:20px}
+.unified-album .album-narrative blockquote p{font-size:.95rem;line-height:1.85}
+.unified-album .album-footer{margin-top:26px}
+.album-highlights{flex-wrap:wrap;overflow:visible}
+.album-stage{position:relative;touch-action:pan-y}
+.album-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:42px;height:48px;padding:0;border:1px solid #ffffff60;border-radius:6px;background:#171a17df;color:#fff;font-size:32px;line-height:1;box-shadow:0 2px 8px #0002}
+.album-arrow-prev{left:12px}
+.album-arrow-next{right:12px}
+.album-arrow:hover{background:var(--yellow);border-color:var(--yellow);color:#111}
+.album-arrow:disabled{display:none}
+.album-carousel-controls{display:flex;align-items:center;gap:16px;min-height:58px;padding:12px 2px 0}
+.album-dots{display:flex;align-items:center;gap:6px;flex:1}
+.album-dots>button{position:relative;display:grid;place-items:center;width:28px;height:32px;padding:0;border:0;background:none;border-radius:4px}
+.album-dots>button::before{content:'';width:8px;height:8px;background:#a59c89;border-radius:50%;transition:width .2s,background .2s}
+.album-dots>button[aria-pressed="true"]::before{width:24px;background:#9c6509;border-radius:8px}
+.album-slide-count{font-size:.75rem;color:#655c4a;font-variant-numeric:tabular-nums}
+#lightbox .lightbox-thumbs>button{opacity:1}
+@media(max-width:560px){.album-arrow{width:36px;height:44px}.album-arrow-prev{left:8px}.album-arrow-next{right:8px}.album-highlights>button{font-size:.7rem;padding:8px 10px}.album-carousel-controls{gap:10px}}
+@media(max-width:850px){.unified-album .album-heading{padding:24px 22px 18px}.album-highlights{padding:0 22px 20px}.unified-album .album-visual{grid-column:1;grid-row:auto}.unified-album .album-narrative{grid-column:1;grid-row:auto}.unified-album .album-cover>img{height:clamp(240px,65vw,400px)}.unified-album .album-narrative{padding:26px}.unified-album .album-thumbnails{gap:7px}}
 
 /* Modal com foto inteira, reflexão e navegação própria. */
 /* Páginas regionais agrupadas em No mundo. */
