@@ -202,21 +202,29 @@ window.START_RESGATE = {
             "sw": "Huruma igeuke kuwa matendo ya kujali."
           },
           "reflection": {
-            "pt": "A dor pede mais que um olhar passageiro. Que ela nos mova a cuidar com dignidade, apoiar quem está perto e permanecer presentes.",
-            "en": "Pain calls for more than a passing glance. May it move us to care with dignity, support those nearby and remain present.",
-            "es": "El dolor pide más que una mirada pasajera. Que nos mueva a cuidar con dignidad, apoyar a quienes están cerca y permanecer presentes.",
-            "fr": "La souffrance demande plus qu’un regard passager. Qu’elle nous pousse à prendre soin avec dignité, à soutenir ceux qui sont proches et à rester présents.",
-            "sw": "Maumivu yanahitaji zaidi ya mtazamo wa muda mfupi. Yatusukume kujali kwa utu, kusaidia walio karibu na kuendelea kuwepo."
+            "pt": "Nos deparamos com muitas crianças doentes, feridas na cabeça que alastrava para o corpo, muitos morrem de fome e de doenças",
+            "en": "We encountered many sick children, with wounds on their heads spreading to their bodies; many die from hunger and illness.",
+            "es": "Nos encontramos con muchos niños enfermos, con heridas en la cabeza que se extendían al cuerpo; muchos mueren de hambre y de enfermedades.",
+            "fr": "Nous avons rencontré de nombreux enfants malades, avec des plaies à la tête qui s’étendaient au corps ; beaucoup meurent de faim et de maladies.",
+            "sw": "Tulikuta watoto wengi wagonjwa, wenye vidonda kichwani vilivyoenea mwilini; wengi hufa kwa njaa na magonjwa."
           },
           "alt": {
-            "pt": "Registro aproximado da parte superior da cabeça de uma pessoa.",
-            "en": "A close-up photograph of the top of a person’s head.",
-            "es": "Fotografía de cerca de la parte superior de la cabeza de una persona.",
-            "fr": "Photographie rapprochée du dessus de la tête d’une personne.",
-            "sw": "Picha ya karibu ya sehemu ya juu ya kichwa cha mtu."
+            "pt": "Registro de feridas visíveis na cabeça de uma criança.",
+            "en": "Photograph of visible wounds on a child’s head.",
+            "es": "Registro de heridas visibles en la cabeza de un niño.",
+            "fr": "Photographie de plaies visibles sur la tête d’un enfant.",
+            "sw": "Picha ya vidonda vinavyoonekana kichwani mwa mtoto."
           }
         }
-      ]
+      ],
+      "featuredPhoto": "/fotos/chegada-africa/africa-im5.jpg",
+      "featuredLabel": {
+        "pt": "Relato de campo",
+        "en": "From the field",
+        "es": "Relato desde el campo",
+        "fr": "Récit de terrain",
+        "sw": "Simulizi kutoka eneo la misheni"
+      }
     }
   ]
 };
