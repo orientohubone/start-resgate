@@ -134,4 +134,18 @@ O arquivo `.openai/hosting.json` mantém a referência ao site original no Sites
 
 ## Conteúdo e fontes
 
+### Imagem de compartilhamento
+
+`public/assets/og-start-resgate.png` é a capa Open Graph (1730 × 909 px),
+gerada com a logo e uma foto do projeto. As 20 páginas incluem Open Graph e
+Twitter Card no HTML estático, com título e descrição próprios de cada página.
+A URL absoluta da imagem usa a mesma origem configurada em `SITE_URL`.
+Após atualizar a arte ou o domínio, gere um novo deploy. As redes podem manter
+uma prévia antiga em cache; a visualização real deve ser conferida no link público.
+
+Direção da arte, criada com a ferramenta integrada de geração de imagens:
+composição horizontal com logo oficial, foto real de Tandaboso/Kiriate,
+fundo escuro, detalhes amarelos e laranja, texto “START RESGATE”,
+“Fé que acolhe. Amor que transforma.” e “BRASIL · ÁFRICA · ÁSIA”.
+
 Consulte `ASSET_SOURCES.md` e os registros em `source-data` para as referências dos ativos. Parte das fotos e vídeos é de exemplo e deve ser substituída por registros oficiais da equipe. As composições das bandeiras foram geradas a partir de referências nacionais.
