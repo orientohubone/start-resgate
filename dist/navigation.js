@@ -26,4 +26,9 @@
   const syncHash = () => document.querySelectorAll('[data-language]').forEach(link => { link.hash = location.hash; });
   syncHash();
   window.addEventListener('hashchange', syncHash);
+  document.querySelectorAll('[data-language]').forEach(link => {
+    link.addEventListener('click', () => {
+      window.StartResgateLanguage?.remember(link.dataset.language);
+    });
+  });
 })();

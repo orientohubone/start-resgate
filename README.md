@@ -57,6 +57,15 @@ reduzido e pausa enquanto a foto recebe hover ou foco, fora da tela, com a aba
 oculta ou com o modal aberto. Ao sair dessas condições, retoma sozinha. Use `npm test`
 para verificar os controles do carrossel.
 
+Na galeria ampliada, o botão “Tela cheia” ou a tecla `F` inicia o modo de
+apresentação. As setas do teclado continuam navegando pelas fotos; `Esc` sai
+da tela cheia. Em navegadores sem suporte, o modal ocupa a janela inteira.
+As barras de rolagem do modal e das miniaturas são finas e laranja.
+
+Os elementos entram suavemente quando aparecem na tela, com animação executada
+uma vez. Sem JavaScript, sem suporte ou com movimento reduzido, o conteúdo
+permanece visível.
+
 Antes de publicar, execute:
 
 ```sh
@@ -70,7 +79,27 @@ usam Brasil (português), Reino Unido (inglês), Espanha (espanhol), França
 (francês) e Tanzânia (suaíli). O nome do idioma permanece visível no menu.
 Os mapas são localizados pelo build Node, sem exigir Python para executar o site.
 
+O idioma inicial é escolhido automaticamente entre `pt`, `en`, `es`, `fr` e `sw`.
+O país de acesso tem prioridade sobre o idioma do navegador. No servidor Node,
+os cabeçalhos geográficos do provedor (`CF-IPCountry` ou `X-Vercel-IP-Country`)
+permitem decidir antes de servir a página. Sem esses cabeçalhos, inclusive na
+hospedagem estática, o cliente consulta o país do IP no GeoJS, com limite de
+1,8 segundo e cache de sessão de uma hora. Não envia cookies nem o endereço
+da página ao serviço e guarda somente o código do país, não o IP retornado.
+Se a consulta falhar, usa o fuso horário quando reconhecido e então os idiomas
+do navegador. Um visitante do Brasil com navegador em inglês recebe português.
+A escolha manual, lembrada por cookie e armazenamento local, continua prioritária.
+A detecção preserva região, parâmetros e âncora e corrige versões abertas por
+redirecionamentos automáticos anteriores. Reinicie o servidor após atualizar.
+
 ## Hospedagem
+
+O vídeo oficial `public/fotos/criancas-cantando.mp4` é apresentado em formato
+vertical, com controles nativos e reflexão nos cinco idiomas. Título, reflexão
+e caminho do arquivo ficam em `src/js/content.js`, na lista `videos`.
+O servidor local suporta `video/mp4` e requisições por intervalo de bytes,
+permitindo avançar e voltar no vídeo. Reinicie `npm run dev` após atualizar
+o código do servidor.
 
 Publique a pasta `dist` em uma hospedagem estática com o site na raiz do domínio. Os caminhos de imagens, scripts e páginas são absolutos.
 

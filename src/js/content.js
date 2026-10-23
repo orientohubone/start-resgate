@@ -3,43 +3,50 @@ window.START_RESGATE = {
   "missionaries": [],
   "videos": [
     {
-      "youtubeId": "NKOVkodM_nc",
+      "src": "/fotos/criancas-cantando.mp4",
+      "width": 720,
+      "height": 1280,
       "title": {
-        "pt": "Vídeo de exemplo 01 · Missões Mundiais",
-        "en": "Sample video 01 · Missões Mundiais",
-        "es": "Video de ejemplo 01 · Missões Mundiais",
-        "fr": "Vidéo d’exemple 01 · Missões Mundiais",
-        "sw": "Video ya mfano 01 · Missões Mundiais"
-      }
-    },
-    {
-      "youtubeId": "3reYzes5SfM",
-      "title": {
-        "pt": "Vídeo de exemplo 02 · Missões Mundiais",
-        "en": "Sample video 02 · Missões Mundiais",
-        "es": "Video de ejemplo 02 · Missões Mundiais",
-        "fr": "Vidéo d’exemple 02 · Missões Mundiais",
-        "sw": "Video ya mfano 02 · Missões Mundiais"
-      }
-    },
-    {
-      "youtubeId": "b53KzHeNGtU",
-      "title": {
-        "pt": "Vídeo de exemplo 03 · Missões Mundiais",
-        "en": "Sample video 03 · Missões Mundiais",
-        "es": "Video de ejemplo 03 · Missões Mundiais",
-        "fr": "Vidéo d’exemple 03 · Missões Mundiais",
-        "sw": "Video ya mfano 03 · Missões Mundiais"
-      }
-    },
-    {
-      "youtubeId": "QZLpj4hysAU",
-      "title": {
-        "pt": "Vídeo de exemplo 04 · Missões Mundiais",
-        "en": "Sample video 04 · Missões Mundiais",
-        "es": "Video de ejemplo 04 · Missões Mundiais",
-        "fr": "Vidéo d’exemple 04 · Missões Mundiais",
-        "sw": "Video ya mfano 04 · Missões Mundiais"
+        "pt": "Eles não economizam na alegria e na adoração",
+        "en": "They hold nothing back in joy and worship",
+        "es": "No escatiman en alegría ni en adoración",
+        "fr": "Ils ne retiennent ni leur joie ni leur adoration",
+        "sw": "Hawajizuii katika furaha na ibada"
+      },
+      "label": {
+        "pt": "Vozes que nos aproximam",
+        "en": "Voices that bring us together",
+        "es": "Voces que nos acercan",
+        "fr": "Des voix qui nous rapprochent",
+        "sw": "Sauti zinazotuleta pamoja"
+      },
+      "reflection": {
+        "pt": "Quando as crianças cantam, somos convidados a parar e ouvir. A alegria que compartilham nos lembra que a missão também é encontro: há fé para aprender, afeto para receber e histórias para respeitar. Que esse louvor nos inspire a estar presentes e a transformar nossa fé em cuidado, caminhando ao lado de cada comunidade.",
+        "en": "When the children sing, we are invited to stop and listen. The joy they share reminds us that mission is also an encounter: there is faith to learn from, affection to receive and stories to respect. May this praise inspire us to be present and turn our faith into care, walking alongside each community.",
+        "es": "Cuando los niños cantan, nos invitan a detenernos y escuchar. La alegría que comparten nos recuerda que la misión también es encuentro: hay fe de la que aprender, afecto que recibir e historias que respetar. Que esta alabanza nos inspire a estar presentes y a transformar nuestra fe en cuidado, caminando junto a cada comunidad.",
+        "fr": "Quand les enfants chantent, nous sommes invités à nous arrêter et à écouter. Leur joie nous rappelle que la mission est aussi une rencontre : il y a une foi dont apprendre, une affection à recevoir et des histoires à respecter. Que cette louange nous inspire à être présents et à transformer notre foi en attention à l’autre, aux côtés de chaque communauté.",
+        "sw": "Watoto wanapoimba, tunaalikwa kusimama na kusikiliza. Furaha wanayoshiriki inatukumbusha kwamba misheni pia ni kukutana: kuna imani ya kujifunza, upendo wa kupokea na simulizi za kuheshimu. Sifa hizi zitutie moyo kuwepo na kuigeuza imani yetu kuwa matendo ya kujali, tukitembea pamoja na kila jamii."
+      },
+      "caption": {
+        "pt": "Um momento de louvor · Registro do Start Resgate",
+        "en": "A moment of worship · A Start Resgate recording",
+        "es": "Un momento de alabanza · Registro de Start Resgate",
+        "fr": "Un moment de louange · Vidéo de Start Resgate",
+        "sw": "Wakati wa sifa · Video ya Start Resgate"
+      },
+      "watch": {
+        "pt": "Assista e escute esse encontro.",
+        "en": "Watch and listen to this encounter.",
+        "es": "Mira y escucha este encuentro.",
+        "fr": "Regardez et écoutez cette rencontre.",
+        "sw": "Tazama na usikilize mkutano huu."
+      },
+      "fallback": {
+        "pt": "Abrir o vídeo das crianças cantando",
+        "en": "Open the video of the children singing",
+        "es": "Abrir el video de los niños cantando",
+        "fr": "Ouvrir la vidéo des enfants qui chantent",
+        "sw": "Fungua video ya watoto wakiimba"
       }
     }
   ],

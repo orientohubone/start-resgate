@@ -53,6 +53,18 @@ for (const language of languages) {
   }
 }
 
+for (const {code} of languages) {
+  const home = fs.readFileSync(path.join(dist, code === 'pt' ? '' : code, 'index.html'), 'utf8');
+  for (const video of context.window.START_RESGATE.videos) {
+    for (const field of ['title', 'label', 'reflection', 'caption', 'watch', 'fallback']) {
+      if (!video[field]?.[code]) throw new Error(`Vídeo sem ${field} em ${code}`);
+    }
+    if (!home.includes(`<source src="${video.src}" type="video/mp4">`) || home.includes('youtube.com') || home.includes('youtube-nocookie.com')) {
+      throw new Error(`Vídeo local ausente ou vídeos de exemplo ainda presentes em ${code}`);
+    }
+  }
+}
+
 const missing = [];
 for (const htmlFile of htmlFiles) {
   const html = fs.readFileSync(htmlFile, 'utf8');
