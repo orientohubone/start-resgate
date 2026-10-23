@@ -24,7 +24,10 @@
     async function toggle() {
       if (!dialog.open) return;
       if (expanded()) { await exit(); return; }
-      if (shell.requestFullscreen) {
+      // On phones use the viewport-sized presentation: native fullscreen can
+      // change the layout viewport and break mobile media queries/orientation.
+      const mobilePresentation = environment.matchMedia?.('(max-width: 900px), (pointer: coarse)').matches;
+      if (!mobilePresentation && shell.requestFullscreen) {
         try {
           await shell.requestFullscreen();
           if (!dialog.open) await exit();

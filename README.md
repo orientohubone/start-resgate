@@ -61,6 +61,10 @@ Na galeria ampliada, o botão “Tela cheia” ou a tecla `F` inicia o modo de
 apresentação. As setas do teclado continuam navegando pelas fotos; `Esc` sai
 da tela cheia. Em navegadores sem suporte, o modal ocupa a janela inteira.
 As barras de rolagem do modal e das miniaturas são finas e laranja.
+Em celulares e dispositivos de toque, o modo de apresentação ocupa a janela
+sem acionar a API nativa de fullscreen: assim preserva o viewport responsivo,
+inclusive na rotação. Foto e relato usam uma coluna com rolagem, mantendo os
+controles e as miniaturas acessíveis. No desktop, a tela cheia nativa continua disponível.
 
 Os elementos entram suavemente quando aparecem na tela, com animação executada
 uma vez. Sem JavaScript, sem suporte ou com movimento reduzido, o conteúdo
@@ -124,6 +128,9 @@ as páginas regionais e os idiomas possuem seus próprios HTMLs.
 O vídeo oficial `public/fotos/criancas-cantando.mp4` é apresentado em formato
 vertical, com controles nativos e reflexão nos cinco idiomas. Título, reflexão
 e caminho do arquivo ficam em `src/js/content.js`, na lista `videos`.
+O autoplay começa sem som para respeitar as políticas dos navegadores. Um botão
+laranja com ícone de áudio permite ativar o som com um toque e permanece
+sincronizado com o volume dos controles nativos, nos cinco idiomas.
 O servidor local suporta `video/mp4` e requisições por intervalo de bytes,
 permitindo avançar e voltar no vídeo. Reinicie `npm run dev` após atualizar
 o código do servidor.

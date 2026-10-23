@@ -41,6 +41,7 @@ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await send('Page.enable');
   await send('Page.addScriptToEvaluateOnNewDocument',{source:"const auditLang=/^\\/(en|es|fr|sw)(?:\\/|$)/.exec(location.pathname)?.[1] || 'pt'; localStorage.setItem('start_resgate_language',auditLang); document.cookie='start_resgate_language='+auditLang+'; path=/';"});
   const failures=[];let checks=0;
+  const screenshotDir=process.argv.includes('--screenshots')?fs.mkdtempSync(path.join(os.tmpdir(),'start-resgate-layout-')):null;
   for(const width of [320,375,390,430,768])for(const lang of ['pt','en','es','fr','sw'])for(const region of ['', 'brasil/','africa/','asia/']){
     const route=(lang==='pt'?'/':`/${lang}/`)+region;
     await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});
@@ -51,7 +52,27 @@ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     const overflow=await evaluate(inspect);
     const pageWidth=await evaluate('document.documentElement.scrollWidth');
     if(overflow.length||pageWidth>width+1)failures.push({route,width,pageWidth,overflow});
+    if(region && width<=760){
+      const flag=await evaluate("(async()=>{const img=document.querySelector('.region-mobile-flag img');await img.decode();const r=img.getBoundingClientRect();return {visible:r.width>0,curtainHidden:getComputedStyle(document.querySelector('.region-flag-curtain')).display==='none',natural:img.naturalWidth/img.naturalHeight,displayed:r.width/r.height};})()");
+      if(!flag.visible||!flag.curtainHidden||Math.abs(flag.natural-flag.displayed)>.02)failures.push({route,width,flag});
+      if(screenshotDir && width===375 && lang==='pt'){
+        const capture=await send('Page.captureScreenshot',{format:'png'});
+        const filename=path.join(screenshotDir,region.replace('/','')+'.png');
+        fs.writeFileSync(filename,Buffer.from(capture.data,'base64'));
+        console.log('Screenshot: '+filename);
+      }
+    }
     if(!region){
+      const badges=await evaluate("[...document.querySelectorAll('.album-highlights>button')].map(b=>({text:b.textContent,client:b.clientWidth,scroll:b.scrollWidth})).filter(b=>b.scroll>b.client+1)");
+      if(badges.length)failures.push({route,width,badges});
+      if(screenshotDir && width===375 && lang==='pt'){
+        await evaluate("document.querySelector('#galeria').scrollIntoView({behavior:'instant'}); document.querySelectorAll('.scroll-reveal').forEach(el=>el.classList.add('is-revealed'))");
+        const galleryCapture=await send('Page.captureScreenshot',{format:'png'});
+        const galleryFile=path.join(screenshotDir,'galeria.png');
+        fs.writeFileSync(galleryFile,Buffer.from(galleryCapture.data,'base64'));
+        console.log('Screenshot: '+galleryFile);
+        await evaluate("window.scrollTo({top:0,behavior:'instant'})");
+      }
       await evaluate("document.querySelector('.menu-toggle').click()");
       await evaluate("document.querySelector('.nav-world').open=true");
       const menu=await evaluate(inspect);if(menu.length)failures.push({route,width,menu});
@@ -61,9 +82,20 @@ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
       await evaluate("document.querySelector('.menu-toggle').click(); document.querySelector('[data-photo]').click()");
       const modal=await evaluate("(()=>{const d=document.querySelector('#lightbox'),r=d.getBoundingClientRect();return {open:d.open,client:d.clientWidth,scroll:d.scrollWidth,left:r.left,right:r.right}})()");
       if(!modal.open||modal.scroll>modal.client+1||modal.left<0||modal.right>width)failures.push({route,width,modal});
-      await evaluate("document.querySelector('#lightbox').classList.add('is-expanded')");
-      const fullscreen=await evaluate("(()=>{const d=document.querySelector('#lightbox');return {client:d.clientWidth,scroll:d.scrollWidth}})()");
-      if(fullscreen.scroll>fullscreen.client+1)failures.push({route,width,fullscreen});
+      await evaluate("document.querySelector('#gallery-fullscreen').click()");
+      const inspectPresentation="(()=>{const d=document.querySelector('#lightbox'),shell=d.querySelector('.lightbox-shell'),body=d.querySelector('.lightbox-body'),close=d.querySelector('#close-lightbox').getBoundingClientRect(),r=d.getBoundingClientRect();return {active:d.classList.contains('is-expanded'),client:d.clientWidth,scroll:d.scrollWidth,bodyWidth:body.clientWidth,bodyScrollWidth:body.scrollWidth,bodyHeight:body.clientHeight,shellHeight:shell.getBoundingClientRect().height,left:r.left,right:r.right,bottom:r.bottom,closeRight:close.right,closeBottom:close.bottom,viewportWidth:innerWidth,viewportHeight:innerHeight}})()";
+      function checkPresentation(result,orientation){if(!result.active||result.scroll>result.client+1||result.bodyScrollWidth>result.bodyWidth+1||result.bodyHeight<60||result.left<0||result.right>result.viewportWidth+1||result.bottom>result.viewportHeight+1||result.closeRight>result.viewportWidth||result.closeBottom>result.viewportHeight)failures.push({route,width,orientation,fullscreen:result});}
+      checkPresentation(await evaluate(inspectPresentation),'portrait');
+      if(screenshotDir && width===375 && lang==='pt'){
+        const capture=await send('Page.captureScreenshot',{format:'png'});
+        const filename=path.join(screenshotDir,'modal-fullscreen.png');
+        fs.writeFileSync(filename,Buffer.from(capture.data,'base64'));console.log('Screenshot: '+filename);
+      }
+      await send('Emulation.setDeviceMetricsOverride',{width:844,height:375,deviceScaleFactor:1,mobile:true});
+      checkPresentation(await evaluate(inspectPresentation),'landscape');
+      await evaluate("document.querySelector('#gallery-fullscreen').click()");
+      const restored=await evaluate("!document.querySelector('#lightbox').classList.contains('is-expanded') && document.querySelector('#gallery-fullscreen').getAttribute('aria-pressed')==='false'");
+      if(!restored)failures.push({route,width,restored});
     }
     checks++;
   }

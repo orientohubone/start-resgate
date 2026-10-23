@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {attach} = require('../src/js/video-visibility.js');
+const {attach, attachAudio} = require('../src/js/video-visibility.js');
 
 function setup(blocked = false) {
   const listeners = {}, docListeners = {};
@@ -58,4 +58,30 @@ test('bloqueio de autoplay não produz rejeição não tratada', async () => {
   app.view(1); await flush();
   assert.equal(app.plays, 1);
   assert.equal(app.video.paused, true);
+});
+
+test('aviso ativa áudio com um toque e acompanha os controles nativos', async () => {
+  const handlers={},attributes={},label={textContent:''};
+  const button={hidden:true,dataset:{unmuteLabel:'Ativar áudio do vídeo',muteLabel:'Silenciar vídeo'},querySelector:()=>label,setAttribute:(key,value)=>attributes[key]=value,addEventListener:(event,fn)=>handlers[event]=fn};
+  let volumeChange,plays=0;
+  const video={muted:true,volume:0,addEventListener:(event,fn)=>{volumeChange=fn;},play:()=>{plays++;return Promise.resolve();}};
+  attachAudio(video,button);
+  assert.equal(button.hidden,false);
+  assert.equal(label.textContent,'Ativar áudio do vídeo');
+  handlers.click();await flush();
+  assert.equal(video.muted,false);
+  assert.equal(video.volume,1);
+  assert.equal(plays,1);
+  assert.equal(attributes['aria-pressed'],'true');
+  assert.equal(label.textContent,'Silenciar vídeo');
+  video.muted=true;volumeChange();
+  assert.equal(attributes['aria-pressed'],'false');
+  assert.equal(label.textContent,'Ativar áudio do vídeo');
+});
+
+test('falha ao reproduzir pelo botão de áudio é tratada', async () => {
+  let click;
+  const button={dataset:{unmuteLabel:'Som',muteLabel:'Mudo'},querySelector:()=>null,setAttribute:()=>{},addEventListener:(_,fn)=>click=fn};
+  attachAudio({muted:true,volume:1,addEventListener:()=>{},play:()=>Promise.reject(Error('Blocked'))},button);
+  click();await flush();
 });

@@ -25,7 +25,7 @@ function setup(mode = 'native') {
     document.fullscreenElement = shell;
     document.emit('fullscreenchange');
   };
-  const controller = attach(dialog, button, {document});
+  const controller = attach(dialog, button, {document, matchMedia:()=>({matches:mode==='mobile'})});
   return {dialog, button, shell, document, label, controller};
 }
 const flush = () => new Promise(resolve => setImmediate(resolve));
@@ -39,6 +39,17 @@ test('tela cheia usa o conteúdo do modal e sincroniza rótulo e botão', async 
   await app.controller.toggle();
   assert.equal(app.document.fullscreenElement, null);
   assert.equal(app.button.getAttribute('aria-pressed'), 'false');
+});
+
+test('mobile expande na janela mesmo com API nativa disponível e restaura ao sair',async()=>{
+  const app=setup('mobile');
+  await app.controller.toggle();
+  assert.equal(app.document.fullscreenElement,null);
+  assert.equal(app.dialog.classList.contains('is-expanded'),true);
+  assert.equal(app.button.getAttribute('aria-pressed'),'true');
+  await app.controller.toggle();
+  assert.equal(app.dialog.classList.contains('is-expanded'),false);
+  assert.equal(app.button.getAttribute('aria-pressed'),'false');
 });
 
 test('sem API ou com bloqueio, expande na janela e Esc restaura o modal', async () => {
