@@ -1,0 +1,6 @@
+dist/
+.openai/
+.agents/
+.codex/
+source-data/
+*.log

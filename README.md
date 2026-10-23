@@ -4,7 +4,7 @@ Site institucional do projeto missionário Start Resgate, com páginas para Bras
 
 ## Requisitos
 
-- Node.js 18 ou mais recente
+- Node.js 22.x
 
 O projeto não possui dependências externas de runtime ou build.
 
@@ -93,6 +93,33 @@ A detecção preserva região, parâmetros e âncora e corrige versões abertas 
 redirecionamentos automáticos anteriores. Reinicie o servidor após atualizar.
 
 ## Hospedagem
+
+### Vercel
+
+O repositório está preparado para deploy estático. Não é necessário executar
+`npm start` nem configurar servidor ou porta em produção.
+
+1. Envie as alterações para o GitHub e importe o repositório em **Add New → Project** na Vercel.
+2. Selecione a raiz do repositório como **Root Directory** e **Other** como framework.
+3. O `vercel.json` configura automaticamente o build (`npm run check && npm test`),
+   a saída (`dist`) e as URLs com barra final. Use Node.js 22.x.
+4. Clique em **Deploy**. Não há variáveis obrigatórias nem dependências externas.
+
+Ao adicionar um domínio próprio, configure `SITE_URL` na Vercel com a origem
+completa (por exemplo `https://startresgate.org.br`, sem caminhos) e faça um
+novo deploy. Essa variável alimenta os links canonical e as alternativas de
+idioma das 20 páginas. Sem ela, o build usa o domínio de produção informado
+pela Vercel, depois a URL do deployment; fora da Vercel mantém o domínio original.
+O arquivo `.env.example` é apenas referência; o build não carrega `.env` automaticamente.
+
+Na Vercel, o site usa a detecção de idioma do cliente (GeoJS, fuso e navegador),
+respeitando a escolha manual. O servidor de desenvolvimento não é executado lá;
+portanto sua leitura de cabeçalhos geográficos não participa do deploy estático.
+
+Após publicar, confira `/`, `/brasil/`, `/africa/`, `/asia/`, `/fr/` e `/sw/`,
+o seletor de idiomas e a reprodução do vídeo. Fotos e MP4 são arquivos estáticos
+de `dist`, não passam por Functions. Não adicione rewrite global para `index.html`:
+as páginas regionais e os idiomas possuem seus próprios HTMLs.
 
 O vídeo oficial `public/fotos/criancas-cantando.mp4` é apresentado em formato
 vertical, com controles nativos e reflexão nos cinco idiomas. Título, reflexão
