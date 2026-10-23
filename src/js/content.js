@@ -374,6 +374,38 @@ window.START_RESGATE = {
             "fr": "Des membres du projet et des enfants réunis, souriant et saluant sur une photo de groupe.",
             "sw": "Washiriki wa mradi na watoto wakiwa pamoja, wakitabasamu na kupunga mikono katika picha ya pamoja."
           }
+        },
+        {
+          "photo": "/fotos/liegeecrianca.jpg",
+          "sequence": "inicio-jornada",
+          "caption": {
+            "pt": "2018 · O início de uma grande jornada",
+            "en": "2018 · The beginning of a great journey",
+            "es": "2018 · El inicio de un gran viaje",
+            "fr": "2018 · Le début d’une grande aventure",
+            "sw": "2018 · Mwanzo wa safari kubwa"
+          },
+          "title": {
+            "pt": "O início de uma grande jornada",
+            "en": "The beginning of a great journey",
+            "es": "El inicio de un gran viaje",
+            "fr": "Le début d’une grande aventure",
+            "sw": "Mwanzo wa safari kubwa"
+          },
+          "reflection": {
+            "pt": "Sabe aquela pessoinha que te encanta e dá vontade de levar para casa? Então, em 2018, foi essa. Não sabia que muitas outras crianças iriam mexer tanto com o meu coração no decorrer dos anos. Na verdade, era para ser só uma viagem, mas eu não sabia que era só o início de uma grande jornada.",
+            "en": "You know that little person who touches your heart and makes you want to take them home? In 2018, this was that child. I did not know that so many other children would touch my heart so deeply over the years. It was supposed to be just one trip, but I did not know it was only the beginning of a great journey.",
+            "es": "¿Sabes esa personita que te conquista y te dan ganas de llevar a casa? En 2018, fue ella. No sabía que muchos otros niños me tocarían tanto el corazón a lo largo de los años. En realidad, iba a ser solo un viaje, pero no sabía que era apenas el inicio de un gran camino.",
+            "fr": "Vous connaissez ce petit être qui vous touche au cœur et que vous aimeriez ramener à la maison ? En 2018, c’était elle. Je ne savais pas que tant d’autres enfants toucheraient si profondément mon cœur au fil des années. Ce devait être un seul voyage, mais je ne savais pas que ce n’était que le début d’une grande aventure.",
+            "sw": "Unajua yule mtoto anayekuvutia na kukufanya utamani kumchukua nyumbani? Mwaka 2018, alikuwa huyu. Sikujua kwamba watoto wengine wengi wangeugusa moyo wangu sana katika miaka iliyofuata. Kwa kweli, ilipaswa kuwa safari moja tu, lakini sikujua kwamba huo ulikuwa mwanzo tu wa safari kubwa."
+          },
+          "alt": {
+            "pt": "Uma mulher beijando a bochecha de uma criança de uniforme azul, com outras crianças ao fundo.",
+            "en": "A woman kissing the cheek of a child wearing a blue uniform, with other children in the background.",
+            "es": "Una mujer besando la mejilla de una niña con uniforme azul, con otros niños al fondo.",
+            "fr": "Une femme embrassant la joue d’une enfant en uniforme bleu, avec d’autres enfants à l’arrière-plan.",
+            "sw": "Mwanamke akimbusu shavuni mtoto aliyevaa sare ya bluu, huku watoto wengine wakiwa nyuma."
+          }
         }
       ],
       "featuredLabel": {
@@ -383,12 +415,13 @@ window.START_RESGATE = {
         "fr": "Récit de terrain",
         "sw": "Simulizi kutoka eneo la misheni"
       },
-      "coverPhoto": "/fotos/canoa-im1.jpg",
+      "coverPhoto": "/fotos/liegeecrianca.jpg",
       "highlightedPhotos": [
         "/fotos/chegada-africa/africa-im1.jpg",
         "/fotos/chegada-africa/africa-im5.jpg",
         "/fotos/veiculo-africa.jpg",
-        "/fotos/canoa-im1.jpg"
+        "/fotos/canoa-im1.jpg",
+        "/fotos/liegeecrianca.jpg"
       ]
     }
   ]

@@ -28,7 +28,8 @@ function setup(reduced = false) {
   const album = element(), cover = element(), image = element();
   const dots = element(), previous = element(), next = element(), stage = element(), view = element();
   const albumData = context.window.START_RESGATE.albums[0];
-  cover.dataset.photo = String(albumData.photos.findIndex(photo => photo.photo === albumData.coverPhoto));
+  // Os testes de rotação começam na canoa, independentemente da capa editorial.
+  cover.dataset.photo = String(albumData.photos.findIndex(photo => photo.sequence === 'canoa'));
   cover.queries.img = image;
   const highlights = albumData.highlightedPhotos.map(src => {
     const button = element();
