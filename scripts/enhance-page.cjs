@@ -3,10 +3,11 @@ module.exports = function enhancePage(html) {
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
   if (canonical && title && description) {
-    const image = new URL('/assets/og-start-resgate.png', canonical).href;
+    const image = new URL('/assets/og-start-resgate-square.png', canonical).href;
+    const wideImage = new URL('/assets/og-start-resgate.png', canonical).href;
     const safeTitle = title.replace(/"/g, '&quot;');
     const locale = {pt:'pt_BR',en:'en_US',es:'es_ES',fr:'fr_FR',sw:'sw_TZ'}[html.match(/<html lang="([a-z]+)/)?.[1]] || 'pt_BR';
-    html = html.replace('</head>', `<meta property="og:type" content="website"><meta property="og:site_name" content="Start Resgate"><meta property="og:locale" content="${locale}"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1730"><meta property="og:image:height" content="909"><meta property="og:image:alt" content="Start Resgate · Brasil · África · Ásia"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${safeTitle}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="Start Resgate · Brasil · África · Ásia"></head>`);
+    html = html.replace('</head>', `<meta property="og:type" content="website"><meta property="og:site_name" content="Start Resgate"><meta property="og:locale" content="${locale}"><meta property="og:title" content="${safeTitle}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1254"><meta property="og:image:height" content="1254"><meta property="og:image:alt" content="Start Resgate · Brasil · África · Ásia"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${safeTitle}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${wideImage}"><meta name="twitter:image:alt" content="Start Resgate · Brasil · África · Ásia"></head>`);
   }
   html = html.replace('<footer>', '<footer id="site-footer">');
   return html.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/, (_, opening, content, closing) => {

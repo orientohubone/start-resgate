@@ -136,8 +136,10 @@ O arquivo `.openai/hosting.json` mantém a referência ao site original no Sites
 
 ### Imagem de compartilhamento
 
-`public/assets/og-start-resgate.png` é a capa Open Graph (1730 × 909 px),
-gerada com a logo e uma foto do projeto. As 20 páginas incluem Open Graph e
+`public/assets/og-start-resgate-square.png` é a capa Open Graph quadrada
+(1254 × 1254 px), com logo e informações centralizadas para o compartilhamento.
+A versão horizontal `public/assets/og-start-resgate.png` (1730 × 909 px)
+foi preservada para o Twitter Card largo. As 20 páginas incluem Open Graph e
 Twitter Card no HTML estático, com título e descrição próprios de cada página.
 A URL absoluta da imagem usa a mesma origem configurada em `SITE_URL`.
 Após atualizar a arte ou o domínio, gere um novo deploy. As redes podem manter
