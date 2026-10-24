@@ -1,4 +1,11 @@
 /* Shared responsive safeguards, loaded after the page-specific styles. */
+/* Native scrollbars: Firefox and Chromium/WebKit, without replacing scrolling. */
+html{scrollbar-width:thin;scrollbar-color:#f58a1f #191c17}
+body::-webkit-scrollbar,html::-webkit-scrollbar{width:7px;height:7px}
+body::-webkit-scrollbar-track,html::-webkit-scrollbar-track{background:#191c17}
+body::-webkit-scrollbar-thumb,html::-webkit-scrollbar-thumb{background:#f58a1f;border:1px solid #191c17;border-radius:10px}
+body::-webkit-scrollbar-thumb:hover,html::-webkit-scrollbar-thumb:hover{background:#ff9d38}
+body::-webkit-scrollbar-corner,html::-webkit-scrollbar-corner{background:#191c17}
 .about>*,.donation>*,.values-heading>*,.worship-layout>*,.region-hero-grid>*,.region-chart>*,.region-mission>*,.footer-inner>*,.album-narrative,.album-visual,.lightbox-story{min-width:0}
 h1,h2,h3,h4,.eyebrow,.value-link,.album-view,.region-sources a{overflow-wrap:anywhere}
 .btn{max-width:100%;white-space:normal;text-align:center}
