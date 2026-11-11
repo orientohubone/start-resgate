@@ -3,6 +3,53 @@ window.START_RESGATE = {
   "missionaries": [],
   "videos": [
     {
+      "src": "/fotos/aldeia-linvuso.mp4",
+      "width": 1280,
+      "height": 720,
+      "title": {
+        "pt": "Aldeia de Linvuso, onde começamos o projeto em 2019",
+        "en": "Linvuso village, where we began the project in 2019",
+        "es": "Aldea de Linvuso, donde comenzamos el proyecto en 2019",
+        "fr": "Village de Linvuso, où nous avons commencé le projet en 2019",
+        "sw": "Kijiji cha Linvuso, tulikoanzisha mradi mwaka 2019"
+      },
+      "label": {
+        "pt": "Onde tudo começou",
+        "en": "Where it all began",
+        "es": "Donde todo comenzó",
+        "fr": "Là où tout a commencé",
+        "sw": "Mahali ambapo yote yalianza"
+      },
+      "reflection": {
+        "pt": "A simplicidade da Aldeia de Linvuso faz parte da nossa história. Foi aqui que começamos o projeto, em 2019, aprendendo a valorizar o cotidiano, a presença e os pequenos gestos de cuidado. Este registro nos convida a conhecer o lugar com respeito e a lembrar que cada encontro pode ser o início de uma caminhada de fé, amor e partilha.",
+        "en": "The simplicity of Linvuso village is part of our story. Here we began the project in 2019, learning to value everyday life, being present and small acts of care. This recording invites us to discover the place with respect and remember that every encounter can begin a journey of faith, love and sharing.",
+        "es": "La sencillez de la aldea de Linvuso forma parte de nuestra historia. Aquí comenzamos el proyecto en 2019, aprendiendo a valorar lo cotidiano, la presencia y los pequeños gestos de cuidado. Este registro nos invita a conocer el lugar con respeto y a recordar que cada encuentro puede iniciar un camino de fe, amor y solidaridad.",
+        "fr": "La simplicité du village de Linvuso fait partie de notre histoire. C’est ici que nous avons commencé le projet en 2019, apprenant à apprécier le quotidien, la présence et les petits gestes d’attention. Cette vidéo nous invite à découvrir ce lieu avec respect et à nous rappeler que chaque rencontre peut ouvrir un chemin de foi, d’amour et de partage.",
+        "sw": "Maisha rahisi ya kijiji cha Linvuso ni sehemu ya historia yetu. Hapa ndipo tulipoanzisha mradi mwaka 2019, tukijifunza kuthamini maisha ya kila siku, kuwepo kwa ajili ya wengine na matendo madogo ya kujali. Video hii inatualika kuifahamu sehemu hii kwa heshima na kukumbuka kwamba kila mkutano unaweza kuanzisha safari ya imani, upendo na kushirikiana."
+      },
+      "caption": {
+        "pt": "Linvuso · Início do projeto em 2019",
+        "en": "Linvuso · Project beginnings in 2019",
+        "es": "Linvuso · Inicio del proyecto en 2019",
+        "fr": "Linvuso · Début du projet en 2019",
+        "sw": "Linvuso · Mwanzo wa mradi mwaka 2019"
+      },
+      "watch": {
+        "pt": "Conheça a aldeia onde nossa história começou.",
+        "en": "Discover the village where our story began.",
+        "es": "Conoce la aldea donde comenzó nuestra historia.",
+        "fr": "Découvrez le village où notre histoire a commencé.",
+        "sw": "Kifahamu kijiji ambako historia yetu ilianza."
+      },
+      "fallback": {
+        "pt": "Abrir o vídeo da Aldeia de Linvuso",
+        "en": "Open the Linvuso village video",
+        "es": "Abrir el video de la aldea de Linvuso",
+        "fr": "Ouvrir la vidéo du village de Linvuso",
+        "sw": "Fungua video ya kijiji cha Linvuso"
+      }
+    },
+    {
       "src": "/fotos/criancas-cantando.mp4",
       "width": 720,
       "height": 1280,
@@ -430,9 +477,134 @@ window.START_RESGATE = {
         "/fotos/canoa-im1.jpg",
         "/fotos/liegeecrianca.jpg"
       ]
+    },
+    {
+      "id": "vida-linvuso",
+      "title": {
+        "pt": "Vida na Aldeia de Linvuso",
+        "en": "Life in Linvuso village",
+        "es": "Vida en la aldea de Linvuso",
+        "fr": "La vie au village de Linvuso",
+        "sw": "Maisha katika kijiji cha Linvuso"
+      },
+      "story": {
+        "pt": "Depois de conhecer a Aldeia de Linvuso, um olhar para o lugar onde descansávamos. Sob a cobertura de palha, entre os pilares de madeira, os mosquiteiros delimitavam os espaços de dormir. Nosso dormitório na aldeia também faz parte da história do projeto: um registro da simplicidade que marcou nossa permanência e o cotidiano da missão.",
+        "en": "After discovering Linvuso village, a look at the place where we rested. Beneath the thatched roof, among wooden posts, mosquito nets marked out the sleeping spaces. Our sleeping quarters are also part of the project’s story: a record of the simplicity that shaped our stay and daily mission life.",
+        "es": "Después de conocer la aldea de Linvuso, una mirada al lugar donde descansábamos. Bajo el techo de paja, entre los postes de madera, los mosquiteros delimitaban los espacios para dormir. Nuestro dormitorio también forma parte de la historia del proyecto: un registro de la sencillez de nuestra estancia y del día a día de la misión.",
+        "fr": "Après la découverte du village de Linvuso, un regard sur le lieu où nous nous reposions. Sous le toit de chaume, entre les poteaux de bois, les moustiquaires délimitaient les espaces de couchage. Notre dortoir fait aussi partie de l’histoire du projet : un témoignage de la simplicité de notre séjour et du quotidien de la mission.",
+        "sw": "Baada ya kukifahamu kijiji cha Linvuso, tunaangalia mahali tulipopumzika. Chini ya paa la nyasi, kati ya nguzo za mbao, vyandarua vilitenganisha sehemu za kulala. Mahali petu pa kulala pia ni sehemu ya historia ya mradi: kumbukumbu ya maisha rahisi wakati wa kukaa kwetu na shughuli za kila siku za misheni."
+      },
+      "photos": [
+        {
+          "photo": "/fotos/dormitorio-aldeia.jpg",
+          "title": {
+            "pt": "Nosso dormitório na Aldeia",
+            "en": "Our sleeping quarters in the village",
+            "es": "Nuestro dormitorio en la aldea",
+            "fr": "Notre dortoir au village",
+            "sw": "Mahali petu pa kulala kijijini"
+          },
+          "caption": {
+            "pt": "Nosso dormitório na Aldeia",
+            "en": "Our sleeping quarters in the village",
+            "es": "Nuestro dormitorio en la aldea",
+            "fr": "Notre dortoir au village",
+            "sw": "Mahali petu pa kulala kijijini"
+          },
+          "reflection": {
+            "pt": "Depois de conhecer a Aldeia de Linvuso, um olhar para o lugar onde descansávamos. Sob a cobertura de palha, entre os pilares de madeira, os mosquiteiros delimitavam os espaços de dormir. Nosso dormitório na aldeia também faz parte da história do projeto: um registro da simplicidade que marcou nossa permanência e o cotidiano da missão.",
+            "en": "After discovering Linvuso village, a look at the place where we rested. Beneath the thatched roof, among wooden posts, mosquito nets marked out the sleeping spaces. Our sleeping quarters are also part of the project’s story: a record of the simplicity that shaped our stay and daily mission life.",
+            "es": "Después de conocer la aldea de Linvuso, una mirada al lugar donde descansábamos. Bajo el techo de paja, entre los postes de madera, los mosquiteros delimitaban los espacios para dormir. Nuestro dormitorio también forma parte de la historia del proyecto: un registro de la sencillez de nuestra estancia y del día a día de la misión.",
+            "fr": "Après la découverte du village de Linvuso, un regard sur le lieu où nous nous reposions. Sous le toit de chaume, entre les poteaux de bois, les moustiquaires délimitaient les espaces de couchage. Notre dortoir fait aussi partie de l’histoire du projet : un témoignage de la simplicité de notre séjour et du quotidien de la mission.",
+            "sw": "Baada ya kukifahamu kijiji cha Linvuso, tunaangalia mahali tulipopumzika. Chini ya paa la nyasi, kati ya nguzo za mbao, vyandarua vilitenganisha sehemu za kulala. Mahali petu pa kulala pia ni sehemu ya historia ya mradi: kumbukumbu ya maisha rahisi wakati wa kukaa kwetu na shughuli za kila siku za misheni."
+          },
+          "alt": {
+            "pt": "Dormitório com cobertura de palha, pilares de madeira e espaços de dormir protegidos por mosquiteiros.",
+            "en": "Sleeping quarters with a thatched roof, wooden posts and sleeping spaces protected by mosquito nets.",
+            "es": "Dormitorio con techo de paja, postes de madera y espacios para dormir protegidos por mosquiteros.",
+            "fr": "Dortoir au toit de chaume, avec des poteaux de bois et des couchages protégés par des moustiquaires.",
+            "sw": "Sehemu ya kulala yenye paa la nyasi, nguzo za mbao na maeneo ya kulala yaliyolindwa kwa vyandarua."
+          }
+        }
+      ],
+      "coverPhoto": "/fotos/dormitorio-aldeia.jpg",
+      "highlightedPhotos": [
+        "/fotos/dormitorio-aldeia.jpg"
+      ],
+      "featuredLabel": {
+        "pt": "Nosso dormitório na Aldeia",
+        "en": "Our sleeping quarters in the village",
+        "es": "Nuestro dormitorio en la aldea",
+        "fr": "Notre dortoir au village",
+        "sw": "Mahali petu pa kulala kijijini"
+      },
+      "relatedVideo": "/fotos/aldeia-linvuso.mp4"
     }
   ]
 };
+// Fotos e vídeos compartilham a mesma galeria e a mesma ordem narrativa.
+{
+  const data = window.START_RESGATE;
+  const main = data.albums[0];
+  const village = data.albums.find(album => album.id === 'vida-linvuso');
+  const villageVideo = data.videos.find(video => video.src.includes('aldeia-linvuso'));
+  const media = (video, poster, sequence) => ({
+    ...video, video: video.src, photo: poster, sequence, alt: video.title
+  });
+  main.photos.push({...media(villageVideo, '/fotos/dormitorio-aldeia.jpg', 'linvuso'), tabTitle: village.title});
+  main.photos.push(...village.photos.map(photo => ({...photo, sequence: 'linvuso'})));
+  main.photos.push({
+    photo: '/fotos/dormitorio e igreja/dormitorio-igreja.jpg',
+    sequence: 'linvuso',
+    title: {pt: 'A igreja na Aldeia', en: 'The village church', es: 'La iglesia en la aldea', fr: 'L’église au village', sw: 'Kanisa kijijini'},
+    caption: {pt: 'A igreja na Aldeia', en: 'The village church', es: 'La iglesia en la aldea', fr: 'L’église au village', sw: 'Kanisa kijijini'},
+    reflection: {
+      pt: 'Do lugar de descanso ao espaço de encontro: a vida na aldeia continua sob a cobertura de palha da igreja. Entre bancos de madeira e esteiras, a comunidade se reúne. Mais um registro da simplicidade dos espaços que fazem parte desta história.',
+      en: 'From a place of rest to a gathering space: village life continues beneath the church’s thatched roof. Among wooden benches and mats, the community comes together. Another glimpse of the simple spaces that are part of this story.',
+      es: 'Del lugar de descanso al espacio de encuentro: la vida en la aldea continúa bajo el techo de paja de la iglesia. Entre bancos de madera y esteras, la comunidad se reúne. Otro registro de los espacios sencillos que forman parte de esta historia.',
+      fr: 'Du lieu de repos au lieu de rencontre : la vie du village continue sous le toit de chaume de l’église. Entre bancs de bois et nattes, la communauté se rassemble. Un autre aperçu des lieux simples qui font partie de cette histoire.',
+      sw: 'Kutoka mahali pa kupumzika hadi mahali pa kukutana: maisha ya kijiji yanaendelea chini ya paa la nyasi la kanisa. Kati ya mabenchi ya mbao na mikeka, jamii inakusanyika. Hii ni kumbukumbu nyingine ya sehemu rahisi zilizo katika simulizi hii.'
+    },
+    alt: {
+      pt: 'Pessoas reunidas em bancos e esteiras sob uma cobertura de palha apoiada em pilares de madeira, com árvores ao redor.',
+      en: 'People gathered on benches and mats beneath a thatched roof supported by wooden posts, surrounded by trees.',
+      es: 'Personas reunidas en bancos y esteras bajo un techo de paja sostenido por postes de madera, rodeadas de árboles.',
+      fr: 'Des personnes réunies sur des bancs et des nattes sous un toit de chaume soutenu par des poteaux de bois, entourées d’arbres.',
+      sw: 'Watu wamekusanyika kwenye mabenchi na mikeka chini ya paa la nyasi linaloshikiliwa na nguzo za mbao, wakizungukwa na miti.'
+    }
+  });
+  const localized = (pt, en, es, fr, sw) => ({pt, en, es, fr, sw});
+  const villageScenes = [
+    {
+      file: 'photo_2026-11-11_16-52-59.jpg',
+      title: localized('Nosso dormitório por dentro', 'Inside our sleeping quarters', 'Nuestro dormitorio por dentro', 'À l’intérieur de notre dortoir', 'Ndani ya mahali petu pa kulala'),
+      text: localized('Outro olhar sobre o dormitório: os mosquiteiros e a cobertura de palha compõem o espaço onde descansávamos na aldeia.', 'Another view of our sleeping quarters: mosquito nets and a thatched roof frame the place where we rested in the village.', 'Otra mirada al dormitorio: los mosquiteros y el techo de paja forman el espacio donde descansábamos en la aldea.', 'Un autre regard sur le dortoir : les moustiquaires et le toit de chaume composent le lieu où nous nous reposions au village.', 'Mwonekano mwingine wa mahali petu pa kulala: vyandarua na paa la nyasi vinaonekana katika sehemu tulipopumzika kijijini.')
+    },
+    {
+      file: 'photo_2026-11-11_16-53-02.jpg',
+      title: localized('Um abrigo na aldeia', 'A shelter in the village', 'Un refugio en la aldea', 'Un abri au village', 'Makazi kijijini'),
+      text: localized('Visto de fora, o abrigo revela os espaços de dormir sob a mesma cobertura, com esteiras, mosquiteiros e pilares de madeira.', 'Seen from outside, the shelter reveals sleeping spaces beneath one roof, with mats, mosquito nets and wooden posts.', 'Visto desde fuera, el refugio muestra los espacios para dormir bajo un mismo techo, con esteras, mosquiteros y postes de madera.', 'Vu de l’extérieur, l’abri montre les couchages sous un même toit, avec des nattes, des moustiquaires et des poteaux de bois.', 'Kwa nje, makazi yanaonyesha sehemu za kulala chini ya paa moja, zikiwa na mikeka, vyandarua na nguzo za mbao.')
+    },
+    {
+      file: 'photo_2026-11-11_16-52-49.jpg',
+      title: localized('As crianças da aldeia', 'The children of the village', 'Los niños de la aldea', 'Les enfants du village', 'Watoto wa kijiji'),
+      text: localized('As crianças reunidas à sombra das árvores também fazem parte desta memória. Entre os espaços e as pessoas, a história da aldeia ganha novos rostos.', 'Children gathered in the shade of the trees are also part of this memory. Through its places and people, the village story gains new faces.', 'Los niños reunidos a la sombra de los árboles también forman parte de este recuerdo. Entre lugares y personas, la historia de la aldea adquiere nuevos rostros.', 'Les enfants réunis à l’ombre des arbres font aussi partie de ce souvenir. À travers ses lieux et ses habitants, l’histoire du village prend de nouveaux visages.', 'Watoto waliokusanyika kivulini mwa miti pia ni sehemu ya kumbukumbu hii. Kupitia maeneo na watu wake, simulizi ya kijiji inapata sura mpya.')
+    },
+    {
+      file: 'photo_2026-11-11_16-52-53.jpg',
+      title: localized('Um encontro à sombra das árvores', 'A gathering beneath the trees', 'Un encuentro a la sombra de los árboles', 'Une rencontre à l’ombre des arbres', 'Mkutano kivulini mwa miti'),
+      text: localized('A comunidade se reúne ao ar livre para ouvir uma mulher que fala ao grupo. A sombra das árvores se torna espaço de escuta e convivência.', 'The community gathers outdoors to listen to a woman addressing the group. The shade of the trees becomes a place for listening and spending time together.', 'La comunidad se reúne al aire libre para escuchar a una mujer que habla al grupo. La sombra de los árboles se convierte en un espacio de escucha y convivencia.', 'La communauté se réunit en plein air pour écouter une femme qui s’adresse au groupe. L’ombre des arbres devient un lieu d’écoute et de partage.', 'Jamii inakusanyika nje kumsikiliza mwanamke anayezungumza na kundi. Kivuli cha miti kinakuwa mahali pa kusikiliza na kuwa pamoja.')
+    }
+  ];
+  main.photos.push(...villageScenes.map(scene => ({
+    photo: '/fotos/dormitorio e igreja/' + scene.file,
+    sequence: 'linvuso', title: scene.title, caption: scene.title,
+    reflection: scene.text, alt: scene.text
+  })));
+  // Os destaques passam a identificar registros, inclusive quando compartilham a imagem de capa.
+  main.highlightedPhotos.push(villageVideo.src);
+  data.albums = [main];
+}
 // Lista linear usada pela visualização ampliada; os álbuns preservam sua ordem.
 window.START_RESGATE.gallery = window.START_RESGATE.albums.flatMap(album => album.photos);
 window.PIX_PAYLOAD = "00020126360014br.gov.bcb.pix0114689526570001925204000053039865802BR5913START RESGATE6006BRASIL62070503***63041CED";

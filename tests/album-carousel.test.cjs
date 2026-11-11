@@ -26,6 +26,12 @@ function setup(reduced = false) {
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/js/content.js'), 'utf8'), context);
   context.window.TRANSLATIONS = {pt: {enlarge: 'Ampliar'}};
   const album = element(), cover = element(), image = element();
+  const video = Object.assign(element(), {
+    pause() { this.pauses = (this.pauses || 0) + 1; },
+    load() { this.loads = (this.loads || 0) + 1; },
+    play() { this.plays = (this.plays || 0) + 1; return Promise.resolve(); },
+    removeAttribute() { this.src = ''; }
+  });
   const dots = element(), previous = element(), next = element(), stage = element(), view = element();
   const albumData = context.window.START_RESGATE.albums[0];
   // Os testes de rotação começam na canoa, independentemente da capa editorial.
@@ -33,11 +39,12 @@ function setup(reduced = false) {
   cover.queries.img = image;
   const highlights = albumData.highlightedPhotos.map(src => {
     const button = element();
-    button.dataset.albumPreview = String(albumData.photos.findIndex(photo => photo.photo === src));
+    button.dataset.albumPreview = String(albumData.photos.findIndex(photo => (photo.video || photo.photo) === src));
     return button;
   });
   Object.assign(album.queries, {
     '.album-cover': cover, '.album-stage': stage, '.album-dots': dots,
+    '.album-inline-video': video,
     '[data-album-prev]': previous, '[data-album-next]': next,
     '.album-selected-story': element(), '[data-album-title]': element(), '[data-album-story]': element(),
     '[data-album-count]': element(), '[data-album-slide-count]': element(), '.album-view': view,
@@ -59,7 +66,7 @@ function setup(reduced = false) {
     clearInterval(id) { timers.delete(id); }, setTimeout() {}, clearTimeout() {}
   });
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/js/app.js'), 'utf8'), context);
-  return {album, cover, view, image, stage, dots, highlights, previous, next, lightbox, document, timers,
+  return {album, cover, view, image, video, stage, dots, highlights, previous, next, lightbox, document, timers,
     tick() { for (const callback of [...timers.values()]) callback(); }};
 }
 
@@ -72,6 +79,29 @@ test('a sequência da canoa alterna quatro fotos e volta ao início sem sair do 
   assert.equal(app.view.dataset.photo, app.cover.dataset.photo);
   app.tick(); app.tick(); app.tick();
   assert.equal(app.cover.dataset.photo, initial);
+});
+
+test('Linvuso mantém vídeo e dormitório na mesma sequência sem avançar durante o vídeo', () => {
+  const app = setup();
+  app.highlights.at(-1).emit('click');
+  assert.equal(app.video.src, '/fotos/aldeia-linvuso.mp4');
+  assert.equal(app.video.hidden, false);
+  assert.equal(app.video.preload, 'auto');
+  assert.equal(app.video.loads, 1);
+  assert.equal(app.video.plays, 1);
+  assert.equal(app.cover.hidden, true);
+  assert.equal(app.dots.children.length, 7);
+  assert.equal(app.timers.size, 0);
+  app.next.emit('click');
+  assert.equal(app.image.src, '/fotos/dormitorio-aldeia.jpg');
+  assert.equal(app.video.hidden, true);
+  assert.equal(app.cover.hidden, false);
+  assert.ok(app.video.pauses > 0);
+  app.next.emit('click');
+  assert.equal(app.image.src, '/fotos/dormitorio e igreja/dormitorio-igreja.jpg');
+  app.previous.emit('click');
+  app.previous.emit('click');
+  assert.equal(app.video.src, '/fotos/aldeia-linvuso.mp4');
 });
 
 test('navegação manual e troca de destaque mantêm a reprodução automática, sem play', () => {

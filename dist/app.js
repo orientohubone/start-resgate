@@ -94,7 +94,17 @@
     const caption = getPhotoCaption(photo);
 
     const lightboxImage = document.getElementById('full-photo');
+    const lightboxVideo = document.getElementById('full-video');
+    if (lightboxVideo) {
+      lightboxVideo.pause();
+      lightboxVideo.hidden = !photo.video;
+      if (photo.video) {
+        lightboxVideo.src = photo.video;
+        lightboxVideo.setAttribute('aria-label', localText(photo.title));
+      } else lightboxVideo.removeAttribute('src');
+    }
     if (lightboxImage) {
+      lightboxImage.hidden = !!photo.video;
       lightboxImage.src = photo.photo;
       lightboxImage.alt = localText(photo.alt) || caption;
     }
@@ -116,6 +126,7 @@
   }
 
   function openPhoto(index) {
+    document.querySelectorAll('.album-inline-video').forEach(video => video.pause());
     showPhoto(index);
 
     if (lightbox && !lightbox.open) {
@@ -138,6 +149,7 @@
     const cover = album.querySelector('.album-cover');
     const stage = album.querySelector('.album-stage');
     const image = cover.querySelector('img');
+    const inlineVideo = album.querySelector('.album-inline-video');
     const dots = album.querySelector('.album-dots');
     const previous = album.querySelector('[data-album-prev]');
     const next = album.querySelector('[data-album-next]');
@@ -152,7 +164,7 @@
     function sequenceFor(photoIndex) {
       const photo = albumData.photos[photoIndex];
       if (photo.sequence) return albumData.photos.map((item, i) => item.sequence === photo.sequence ? i : -1).filter(i => i >= 0);
-      const starts = (albumData.highlightedPhotos || []).map(src => albumData.photos.findIndex(item => item.photo === src)).filter(i => i >= 0).sort((a, b) => a - b);
+      const starts = (albumData.highlightedPhotos || []).map(src => albumData.photos.findIndex(item => (item.video || item.photo) === src)).filter(i => i >= 0).sort((a, b) => a - b);
       const start = starts.filter(i => i <= photoIndex).pop() ?? 0;
       const end = starts.find(i => i > photoIndex) ?? albumData.photos.length;
       return Array.from({length: end - start}, (_, i) => start + i);
@@ -160,7 +172,7 @@
 
     function schedule() {
       clearInterval(timer);
-      const running = !motion.matches && !hovered && !focused && visible && !document.hidden && !lightbox?.open && sequence.length > 1;
+      const running = !albumData.photos[selected]?.video && !motion.matches && !hovered && !focused && visible && !document.hidden && !lightbox?.open && sequence.length > 1;
       if (running) timer = setInterval(() => {
         if (lightbox?.open || document.hidden) { schedule(); return; }
         advance(1, false);
@@ -185,6 +197,23 @@
       }
       selected = photoIndex;
       const photo = albumData.photos[selected];
+      if (inlineVideo) {
+        inlineVideo.pause();
+        inlineVideo.hidden = !photo.video;
+        cover.hidden = !!photo.video;
+        if (photo.video) {
+          if (inlineVideo.getAttribute('src') !== photo.video) {
+            inlineVideo.src = photo.video;
+            inlineVideo.preload = 'auto';
+            inlineVideo.load();
+          }
+          inlineVideo.setAttribute('aria-label', localText(photo.title));
+          // Start within the tab/arrow click so browsers allow playback with sound.
+          if (manual) {
+            try { Promise.resolve(inlineVideo.play()).catch(() => {}); } catch (_) {}
+          }
+        } else inlineVideo.removeAttribute('src');
+      }
       cover.dataset.photo = String(offset + selected);
       cover.setAttribute('aria-label', `${t.enlarge}: ${localText(photo.title)}`);
       if (image.getAttribute('src') !== photo.photo) image.src = photo.photo;
@@ -223,6 +252,7 @@
     });
     cover.addEventListener('blur', () => { focused = false; schedule(); });
     album.addEventListener('keydown', event => {
+      if (event.target?.tagName === 'VIDEO') return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         advance(event.key === 'ArrowLeft' ? -1 : 1);
@@ -252,7 +282,7 @@
     lightbox?.addEventListener('toggle', schedule);
     motion.addEventListener('change', schedule);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold:0.1}).observe(album);
+      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; if (!visible) inlineVideo?.pause(); schedule(); }, {threshold:0.1}).observe(album);
     }
     image.addEventListener('load', () => {
       if (!motion.matches && image.animate) image.animate([{opacity:0.65},{opacity:1}], {duration:350});
@@ -279,7 +309,10 @@
   }
 
   const closeLightboxButton = document.getElementById('close-lightbox');
-  lightbox?.addEventListener('close', () => document.documentElement.classList.remove('photo-modal-open'));
+  lightbox?.addEventListener('close', () => {
+    document.documentElement.classList.remove('photo-modal-open');
+    document.getElementById('full-video')?.pause();
+  });
   lightbox?.addEventListener('click', event => {
     if (event.target !== lightbox) return;
     const bounds = lightbox.getBoundingClientRect();

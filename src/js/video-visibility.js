@@ -1,4 +1,17 @@
 (function(root) {
+  if (root.document) {
+    root.document.querySelectorAll('[data-video-select]').forEach(button => {
+      button.addEventListener('click', () => {
+        const gallery = button.closest('.video-gallery') || root.document.querySelector('.video-gallery');
+        if (!gallery) return;
+        gallery.querySelectorAll('[data-video-select]').forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.videoSelect === button.dataset.videoSelect)));
+        gallery.querySelectorAll('.video-gallery-panel').forEach(panel => {
+          panel.hidden = panel.id !== button.getAttribute('aria-controls');
+          if (panel.hidden) panel.querySelectorAll('video').forEach(video => video.pause());
+        });
+      });
+    });
+  }
   function attachAudio(video, button) {
     if (!button) return;
     const label = button.querySelector('[data-audio-label]');
