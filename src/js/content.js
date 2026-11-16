@@ -3,6 +3,53 @@ window.START_RESGATE = {
   "missionaries": [],
   "videos": [
     {
+      "src": "/fotos/missionaria-dalva/colirio-olhos.mp4",
+      "width": 848,
+      "height": 848,
+      "title": {
+        "pt": "Cuidado e atendimento nos olhos · Missionária Dalva Miguel",
+        "en": "Care and eye treatment · Missionary Dalva Miguel",
+        "es": "Cuidado y atención en los ojos · Misionera Dalva Miguel",
+        "fr": "Soins et traitement des yeux · Missionnaire Dalva Miguel",
+        "sw": "Huduma na matibabu ya macho · Mmishenari Dalva Miguel"
+      },
+      "label": {
+        "pt": "Ações de cuidado",
+        "en": "Acts of care",
+        "es": "Acciones de cuidado",
+        "fr": "Actes de bienveillance",
+        "sw": "Matendo ya kujali"
+      },
+      "reflection": {
+        "pt": "O cuidado com a saúde e o alívio da dor também são expressões vivas do amor de Cristo. Neste registro feito pela Missionária Dalva Miguel, a atenção paciente e o carinho no atendimento aos olhos mostram como pequenos gestos de dedicação transformam vidas nas aldeias.",
+        "en": "Healthcare and easing suffering are living expressions of Christ’s love. In this record made by Missionary Dalva Miguel, patient attention and tender care in treating eyes show how small acts of dedication transform lives across the villages.",
+        "es": "El cuidado de la salud y el alivio del sufrimiento son expresiones vivas del amor de Cristo. En este registro realizado por la Misionera Dalva Miguel, la atención paciente y el cariño al cuidar los ojos demuestran cómo los pequeños gestos de dedicación transforman vidas en las aldeas.",
+        "fr": "Les soins de santé et le soulagement de la souffrance sont des expressions vivantes de l’amour du Christ. Dans cet enregistrement de la missionnaire Dalva Miguel, l’attention patiente et la bienveillance apportées aux soins des yeux montrent comment de simples gestes de dévouement transforment des vies dans les villages.",
+        "sw": "Kujali afya na kupunguza maumivu pia ni dhihirisho hai la upendo wa Kristo. Katika kumbukumbu hii iliyotengenezwa na Mmishenari Dalva Miguel, umakini na upendo wakati wa kutibu macho unaonyesha jinsi matendo madogo ya kujitolea yanavyobadilisha maisha vijijini."
+      },
+      "caption": {
+        "pt": "Missionária Dalva Miguel · Atendimento e cuidado comunitário",
+        "en": "Missionary Dalva Miguel · Community care and treatment",
+        "es": "Misionera Dalva Miguel · Atención y cuidado comunitario",
+        "fr": "Missionnaire Dalva Miguel · Soins et soutien communautaire",
+        "sw": "Mmishenari Dalva Miguel · Huduma na utunzaji wa jamii"
+      },
+      "watch": {
+        "pt": "Assista ao atendimento nos olhos.",
+        "en": "Watch the eye care treatment.",
+        "es": "Mira la atención en los ojos.",
+        "fr": "Regardez les soins des yeux.",
+        "sw": "Tazama matibabu ya macho."
+      },
+      "fallback": {
+        "pt": "Abrir o vídeo do atendimento nos olhos",
+        "en": "Open the eye care treatment video",
+        "es": "Abrir el video de la atención en los ojos",
+        "fr": "Ouvrir la vidéo des soins des yeux",
+        "sw": "Fungua video ya matibabu ya macho"
+      }
+    },
+    {
       "src": "/fotos/aldeia-linvuso.mp4",
       "width": 1280,
       "height": 720,
@@ -643,7 +690,86 @@ window.START_RESGATE = {
   main.photos.push(...bathroomPhotos);
   main.highlightedPhotos.push(bathroomPhotos[0].photo);
 
-  data.albums = [main];
+  const dalvaAlbum = {
+    id: 'missionaria-dalva',
+    title: localized(
+      'Registros da Missionária Dalva Miguel',
+      'Records by Missionary Dalva Miguel',
+      'Registros de la Misionera Dalva Miguel',
+      'Témoignages de la missionnaire Dalva Miguel',
+      'Kumbukumbu za Mmishenari Dalva Miguel'
+    ),
+    shortTitle: localized(
+      'Missionária Dalva Miguel',
+      'Missionary Dalva Miguel',
+      'Misionera Dalva Miguel',
+      'Missionnaire Dalva Miguel',
+      'Mmishenari Dalva Miguel'
+    ),
+    story: localized(
+      'Registros e memórias de campo compartilhados pela Missionária Dalva Miguel. Um olhar atento sobre as ações de cuidado, assistência e amor ao próximo que marcam a atuação do Start Resgate junto às comunidades.',
+      'Field records and memories shared by Missionary Dalva Miguel. A close look at the acts of care, assistance and love for others that shape Start Resgate’s work alongside communities.',
+      'Registros y recuerdos de campo compartidos por la Misionera Dalva Miguel. Una mirada atenta a las acciones de cuidado, ayuda y amor al prójimo que definen la labor de Start Resgate en las comunidades.',
+      'Témoignages et souvenirs de terrain partagés par la missionnaire Dalva Miguel. Un regard attentif sur les actions d’aide, d’assistance et d’amour du prochain qui caractérisent l’action de Start Resgate auprès des communautés.',
+      'Kumbukumbu na masimulizi ya nyanjani yaliyoshirikiwa na Mmishenari Dalva Miguel. Mtazamo makini kuhusu huduma za utunzaji, misaada na upendo kwa wengine zinazofafanua kazi ya Start Resgate vijijini.'
+    ),
+    photos: [
+      {
+        photo: '/fotos/missionaria-dalva/colirio-olhos-poster.jpg',
+        video: '/fotos/missionaria-dalva/colirio-olhos.mp4',
+        sequence: 'dalva-colirio',
+        tabTitle: localized(
+          'Atendimento nos olhos',
+          'Eye care treatment',
+          'Cuidado de los ojos',
+          'Soins des yeux',
+          'Matibabu ya macho'
+        ),
+        title: localized(
+          'Cuidado e atendimento nos olhos · Missionária Dalva Miguel',
+          'Care and eye treatment · Missionary Dalva Miguel',
+          'Cuidado y atención en los ojos · Misionera Dalva Miguel',
+          'Soins et traitement des yeux · Missionnaire Dalva Miguel',
+          'Huduma na matibabu ya macho · Mmishenari Dalva Miguel'
+        ),
+        caption: localized(
+          'Missionária Dalva Miguel · Atendimento e cuidado comunitário',
+          'Missionary Dalva Miguel · Community care and treatment',
+          'Misionera Dalva Miguel · Atención y cuidado comunitario',
+          'Missionnaire Dalva Miguel · Soins et soutien communautaire',
+          'Mmishenari Dalva Miguel · Huduma na utunzaji wa jamii'
+        ),
+        reflection: localized(
+          'O cuidado com a saúde e o alívio da dor também são expressões vivas do amor de Cristo. Neste registro feito pela Missionária Dalva Miguel, a atenção paciente e o carinho no atendimento aos olhos mostram como pequenos gestos de dedicação transformam vidas nas aldeias.',
+          'Healthcare and easing suffering are living expressions of Christ’s love. In this record made by Missionary Dalva Miguel, patient attention and tender care in treating eyes show how small acts of dedication transform lives across the villages.',
+          'El cuidado de la salud y el alivio del sufrimiento son expresiones vivas del amor de Cristo. En este registro realizado por la Misionera Dalva Miguel, la atención paciente y el cariño al cuidar los ojos demuestran cómo los pequeños gestos de dedicación transforman vidas en las aldeas.',
+          'Les soins de santé et le soulagement de la souffrance sont des expressions vivantes de l’amour du Christ. Dans cet enregistrement de la missionnaire Dalva Miguel, l’attention patiente et la bienveillance apportées aux soins des yeux montrent comment de simples gestes de dévouement transforment des vies dans les villages.',
+          'Kujali afya na kupunguza maumivu pia ni dhihirisho hai la upendo wa Kristo. Katika kumbukumbu hii iliyotengenezwa na Mmishenari Dalva Miguel, umakini na upendo wakati wa kutibu macho unaonyesha jinsi matendo madogo ya kujitolea yanavyobadilisha maisha vijijini.'
+        ),
+        alt: localized(
+          'Aplicação cuidadosa de colírio nos olhos de uma senhora da aldeia, com luvas de proteção e crianças observando ao redor.',
+          'Careful application of eye drops to an elderly village woman’s eyes, with protective gloves and children watching nearby.',
+          'Aplicación cuidadosa de colirio en los ojos de una anciana de la aldea, con guantes de protección y niños observando alrededor.',
+          'Application délicate de collyre dans les yeux d’une femme âgée du village, avec des gants de protection et des enfants attentifs autour.',
+          'Upakaji wa uangalifu wa matone ya macho kwa mwanamke mzee wa kijijini, kwa kutumia glavu huku watoto wakitazama kwa makini.'
+        )
+      }
+    ],
+    coverPhoto: '/fotos/missionaria-dalva/colirio-olhos-poster.jpg',
+    highlightedPhotos: [
+      '/fotos/missionaria-dalva/colirio-olhos.mp4'
+    ],
+    featuredLabel: localized(
+      'Registros de campo · Dalva Miguel',
+      'Field records · Dalva Miguel',
+      'Registros de campo · Dalva Miguel',
+      'Récits de terrain · Dalva Miguel',
+      'Kumbukumbu za nyanjani · Dalva Miguel'
+    )
+  };
+
+  main.shortTitle = localized('Start Resgate', 'Start Resgate', 'Start Resgate', 'Start Resgate', 'Start Resgate');
+  data.albums = [main, dalvaAlbum];
 }
 // Lista linear usada pela visualização ampliada; os álbuns preservam sua ordem.
 window.START_RESGATE.gallery = window.START_RESGATE.albums.flatMap(album => album.photos);

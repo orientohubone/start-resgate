@@ -99,9 +99,18 @@
       lightboxVideo.pause();
       lightboxVideo.hidden = !photo.video;
       if (photo.video) {
+        if (photo.photo) lightboxVideo.poster = photo.photo;
+        else lightboxVideo.removeAttribute('poster');
+        lightboxVideo.preload = 'auto';
         lightboxVideo.src = photo.video;
         lightboxVideo.setAttribute('aria-label', localText(photo.title));
-      } else lightboxVideo.removeAttribute('src');
+        if (typeof lightboxVideo.currentTime === 'number' && lightboxVideo.currentTime === 0 && lightboxVideo.paused) {
+          try { lightboxVideo.currentTime = 0.001; } catch (_) {}
+        }
+      } else {
+        lightboxVideo.removeAttribute('src');
+        lightboxVideo.removeAttribute('poster');
+      }
     }
     if (lightboxImage) {
       lightboxImage.hidden = !!photo.video;
@@ -145,8 +154,10 @@
 
   document.querySelectorAll('.unified-album').forEach((album, index) => {
     const albumData = window.START_RESGATE.albums[index];
-    const offset = window.START_RESGATE.albums.slice(0, index).reduce((sum, item) => sum + item.photos.length, 0);
+    if (!albumData) return;
     const cover = album.querySelector('.album-cover');
+    if (!cover) return;
+    const offset = window.START_RESGATE.albums.slice(0, index).reduce((sum, item) => sum + item.photos.length, 0);
     const stage = album.querySelector('.album-stage');
     const image = cover.querySelector('img');
     const inlineVideo = album.querySelector('.album-inline-video');
@@ -172,9 +183,9 @@
 
     function schedule() {
       clearInterval(timer);
-      const running = !albumData.photos[selected]?.video && !motion.matches && !hovered && !focused && visible && !document.hidden && !lightbox?.open && sequence.length > 1;
+      const running = !album.hidden && !albumData.photos[selected]?.video && !motion.matches && !hovered && !focused && visible && !document.hidden && !lightbox?.open && sequence.length > 1;
       if (running) timer = setInterval(() => {
-        if (lightbox?.open || document.hidden) { schedule(); return; }
+        if (lightbox?.open || document.hidden || album.hidden) { schedule(); return; }
         advance(1, false);
       }, 5000);
     }
@@ -202,17 +213,25 @@
         inlineVideo.hidden = !photo.video;
         cover.hidden = !!photo.video;
         if (photo.video) {
+          if (photo.photo) inlineVideo.poster = photo.photo;
+          else inlineVideo.removeAttribute('poster');
+          inlineVideo.preload = 'auto';
           if (inlineVideo.getAttribute('src') !== photo.video) {
             inlineVideo.src = photo.video;
-            inlineVideo.preload = 'auto';
             inlineVideo.load();
           }
           inlineVideo.setAttribute('aria-label', localText(photo.title));
+          if (typeof inlineVideo.currentTime === 'number' && inlineVideo.currentTime === 0 && inlineVideo.paused) {
+            try { inlineVideo.currentTime = 0.001; } catch (_) {}
+          }
           // Start within the tab/arrow click so browsers allow playback with sound.
           if (manual) {
             try { Promise.resolve(inlineVideo.play()).catch(() => {}); } catch (_) {}
           }
-        } else inlineVideo.removeAttribute('src');
+        } else {
+          inlineVideo.removeAttribute('src');
+          inlineVideo.removeAttribute('poster');
+        }
       }
       cover.dataset.photo = String(offset + selected);
       cover.setAttribute('aria-label', `${t.enlarge}: ${localText(photo.title)}`);
@@ -288,7 +307,36 @@
       if (!motion.matches && image.animate) image.animate([{opacity:0.65},{opacity:1}], {duration:350});
     });
     select(selected, false, true);
+    document.addEventListener('gallery-switch', () => {
+      if (album.hidden) {
+        inlineVideo?.pause();
+      }
+      schedule();
+    });
   });
+
+  const galleryTabs = document.querySelectorAll('[data-gallery-tab]');
+  const galleryAlbums = document.querySelectorAll('.unified-album');
+  if (galleryTabs.length > 1) {
+    galleryTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetIndex = Number(tab.dataset.galleryTab);
+        galleryTabs.forEach((btn, i) => {
+          const active = i === targetIndex;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        galleryAlbums.forEach((alb, i) => {
+          const active = i === targetIndex;
+          alb.hidden = !active;
+          if (!active) {
+            alb.querySelectorAll('.album-inline-video').forEach(v => v.pause());
+          }
+        });
+        document.dispatchEvent?.(new CustomEvent('gallery-switch', { detail: { targetIndex } }));
+      });
+    });
+  }
 
   document.addEventListener('keydown', event => {
     if (!lightbox?.open) return;

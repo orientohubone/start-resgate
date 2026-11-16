@@ -13,6 +13,7 @@ function element() {
     setAttribute(name, value) { attributes[name] = value; },
     getAttribute(name) { return attributes[name]; },
     addEventListener(name, callback) { (events[name] ||= []).push(callback); },
+    dispatchEvent(event) { for (const callback of events[event?.name || event?.type] || []) callback(event); },
     emit(name, event = {}) { for (const callback of events[name] || []) callback(event); },
     querySelector(selector) { return queries[selector] || null; },
     querySelectorAll(selector) { return queries[selector] || []; },
@@ -171,4 +172,63 @@ test('a sequência do banheiro reúne as 4 fotos na mesma aba e alterna sem sair
   assert.equal(app.image.src, '/fotos/banheiro/ba4.jpg');
   app.next.emit('click');
   assert.equal(app.image.src, '/fotos/banheiro/ba01.jpg');
+});
+
+test('duas galerias estão disponíveis e o seletor alterna entre elas sem empilhá-las', () => {
+  const context = {window: {}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/js/content.js'), 'utf8'), context);
+  const albums = context.window.START_RESGATE.albums;
+  assert.equal(albums.length, 2);
+  assert.equal(albums[1].id, 'missionaria-dalva');
+  assert.equal(albums[1].photos[0].video, '/fotos/missionaria-dalva/colirio-olhos.mp4');
+
+  const tab1 = element();
+  tab1.dataset.galleryTab = '0';
+  const tab2 = element();
+  tab2.dataset.galleryTab = '1';
+
+  const alb1 = Object.assign(element(), {hidden: false});
+  const alb2 = Object.assign(element(), {hidden: true});
+
+  const document = element();
+  document.documentElement = Object.assign(element(), {lang: 'pt-BR'});
+  document.getElementById = () => null;
+  document.createElement = () => element();
+  document.queries['.unified-album'] = [alb1, alb2];
+  document.queries['[data-gallery-tab]'] = [tab1, tab2];
+
+  Object.assign(context, {
+    document, navigator: {}, location: {}, Image: function() {},
+    setInterval() { return 1; }, clearInterval() {}, setTimeout() {}, clearTimeout() {},
+    CustomEvent: function(name, opts) { this.name = name; this.detail = opts?.detail; }
+  });
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/js/app.js'), 'utf8'), context);
+
+  assert.equal(alb1.hidden, false);
+  assert.equal(alb2.hidden, true);
+
+  tab2.emit('click');
+  assert.equal(alb1.hidden, true);
+  assert.equal(alb2.hidden, false);
+
+  tab1.emit('click');
+  assert.equal(alb1.hidden, false);
+  assert.equal(alb2.hidden, true);
+});
+
+test('vídeos da galeria possuem poster e preload auto para evitar quadro cinza inicial', () => {
+  const context = {window: {}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/js/content.js'), 'utf8'), context);
+  const albums = context.window.START_RESGATE.albums;
+  const dalvaAlbum = albums.find(a => a.id === 'missionaria-dalva');
+  assert.ok(dalvaAlbum);
+  const videoPhoto = dalvaAlbum.photos.find(p => p.video);
+  assert.ok(videoPhoto);
+  assert.ok(videoPhoto.photo, 'o vídeo deve ter uma foto/poster definida');
+  assert.ok(fs.existsSync(path.join(__dirname, '../public', videoPhoto.photo)), 'o arquivo de poster do vídeo deve existir em public/');
+
+  // Checa se o HTML estático gerado contém o atributo poster e preload="auto" para o vídeo
+  const html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8');
+  assert.match(html, /class="album-inline-video"[^>]*preload="auto"/);
+  assert.match(html, new RegExp(`poster="${videoPhoto.photo}"`));
 });

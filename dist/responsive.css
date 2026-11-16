@@ -114,3 +114,8 @@ h1,h2,h3,h4,.eyebrow,.value-link,.album-view,.region-sources a{overflow-wrap:any
   dl{grid-template-columns:1fr 1fr}
   .footer-inner .footer-nav{gap:18px}
 }
+
+@media(max-width:760px){
+  .gallery-switcher{gap:8px}
+  .gallery-switch-tab{padding:10px 14px;font-size:.8rem}
+}
