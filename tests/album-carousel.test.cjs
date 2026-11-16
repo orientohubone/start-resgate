@@ -222,13 +222,122 @@ test('vídeos da galeria possuem poster e preload auto para evitar quadro cinza 
   const albums = context.window.START_RESGATE.albums;
   const dalvaAlbum = albums.find(a => a.id === 'missionaria-dalva');
   assert.ok(dalvaAlbum);
-  const videoPhoto = dalvaAlbum.photos.find(p => p.video);
-  assert.ok(videoPhoto);
-  assert.ok(videoPhoto.photo, 'o vídeo deve ter uma foto/poster definida');
-  assert.ok(fs.existsSync(path.join(__dirname, '../public', videoPhoto.photo)), 'o arquivo de poster do vídeo deve existir em public/');
+  const videoPhotos = dalvaAlbum.photos.filter(p => p.video);
+  assert.equal(videoPhotos.length, 5, 'galeria Dalva deve conter os 5 vídeos');
+  for (const videoPhoto of videoPhotos) {
+    assert.ok(videoPhoto.photo, `o vídeo ${videoPhoto.video} deve ter uma foto/poster definida`);
+    assert.ok(fs.existsSync(path.join(__dirname, '../public', videoPhoto.photo)), `o arquivo de poster do vídeo ${videoPhoto.photo} deve existir em public/`);
+    assert.ok(fs.existsSync(path.join(__dirname, '../public', videoPhoto.video)), `o arquivo de vídeo ${videoPhoto.video} deve existir em public/`);
+  }
 
-  // Checa se o HTML estático gerado contém o atributo poster e preload="auto" para o vídeo
+  // Checa se o HTML estático gerado contém o atributo poster e preload="auto" para os vídeos
   const html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8');
   assert.match(html, /class="album-inline-video"[^>]*preload="auto"/);
-  assert.match(html, new RegExp(`poster="${videoPhoto.photo}"`));
+  assert.match(html, new RegExp(`poster="${videoPhotos[0].photo}"`));
+
+  // Checa se o content.js distribuído contém os posters de todos os vídeos
+  const contentDist = fs.readFileSync(path.join(__dirname, '../dist/content.js'), 'utf8');
+  for (const videoPhoto of videoPhotos) {
+    assert.match(contentDist, new RegExp(videoPhoto.photo));
+  }
+});
+
+test('a galeria da Missionária Dalva alterna entre os vídeos e sequências de fotos com seus devidos posters', () => {
+  const context = {window: {}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/js/content.js'), 'utf8'), context);
+  context.window.TRANSLATIONS = {pt: {enlarge: 'Ampliar'}};
+
+  const dalvaAlbumData = context.window.START_RESGATE.albums[1];
+  assert.equal(dalvaAlbumData.id, 'missionaria-dalva');
+  assert.equal(dalvaAlbumData.photos.length, 8);
+
+  const album = element(), cover = element(), image = element();
+  const video = Object.assign(element(), {
+    pause() { this.pauses = (this.pauses || 0) + 1; },
+    load() { this.loads = (this.loads || 0) + 1; },
+    play() { this.plays = (this.plays || 0) + 1; return Promise.resolve(); },
+    removeAttribute(attr) { if (attr === 'poster') this.poster = ''; if (attr === 'src') this.src = ''; }
+  });
+  const offset = context.window.START_RESGATE.albums[0].photos.length;
+  const dots = element(), previous = element(), next = element(), stage = element(), view = element();
+  cover.dataset.photo = String(offset);
+  cover.queries.img = image;
+
+  const highlights = dalvaAlbumData.highlightedPhotos.map((src, i) => {
+    const button = element();
+    const photoIndex = dalvaAlbumData.photos.findIndex(p => (p.video || p.photo) === src);
+    button.dataset.albumPreview = String(offset + photoIndex);
+    return button;
+  });
+
+  Object.assign(album.queries, {
+    '.album-cover': cover, '.album-stage': stage, '.album-dots': dots,
+    '.album-inline-video': video,
+    '[data-album-prev]': previous, '[data-album-next]': next,
+    '.album-selected-story': element(), '[data-album-title]': element(), '[data-album-story]': element(),
+    '[data-album-count]': element(), '[data-album-slide-count]': element(), '.album-view': view,
+    '[data-album-preview]': highlights
+  });
+
+  const document = element(), lightbox = element(), media = Object.assign(element(), {matches: false});
+  document.documentElement = Object.assign(element(), {lang: 'pt-BR'});
+  document.hidden = false;
+  document.getElementById = id => id === 'lightbox' ? lightbox : null;
+  document.createElement = () => element();
+  document.queries['.unified-album'] = [element(), album];
+  context.window.matchMedia = () => media;
+
+  Object.assign(context, {
+    document, navigator: {}, location: {}, Image: function() {},
+    setInterval() { return 1; }, clearInterval() {}, setTimeout() {}, clearTimeout() {},
+    CustomEvent: function(name, opts) { this.name = name; this.detail = opts?.detail; }
+  });
+
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/js/app.js'), 'utf8'), context);
+
+  // Inicialmente no primeiro vídeo (atendimento nos olhos)
+  assert.equal(video.src, '/fotos/missionaria-dalva/colirio-olhos.mp4');
+  assert.equal(video.poster, '/fotos/missionaria-dalva/colirio-olhos-poster.jpg');
+
+  // Alterna para o segundo vídeo (pregação na aldeia)
+  highlights[1].emit('click');
+  assert.equal(video.src, '/fotos/missionaria-dalva/pregacao-aldeia.mp4');
+  assert.equal(video.poster, '/fotos/missionaria-dalva/pregacao-aldeia-poster.jpg');
+
+  // Alterna para o terceiro vídeo (alegria na aldeia)
+  highlights[2].emit('click');
+  assert.equal(video.src, '/fotos/missionaria-dalva/alegria-aldeia.mp4');
+  assert.equal(video.poster, '/fotos/missionaria-dalva/alegria-aldeia-poster.jpg');
+
+  // Alterna para o quarto vídeo (Vila Matheo)
+  highlights[3].emit('click');
+  assert.equal(video.src, '/fotos/missionaria-dalva/malawe-vilamatheo.mp4');
+  assert.equal(video.poster, '/fotos/missionaria-dalva/malawe-vilamatheo-poster.jpg');
+
+  // Alterna para o quinto vídeo (Chirra)
+  highlights[4].emit('click');
+  assert.equal(video.src, '/fotos/missionaria-dalva/vilamatheo-chirra.mp4');
+  assert.equal(video.poster, '/fotos/missionaria-dalva/vilamatheo-chirra-poster.jpg');
+
+  // Alterna para a sequência de fotos das crianças (crianca01.jpg e crianca2.jpg)
+  highlights[5].emit('click');
+  assert.equal(video.hidden, true);
+  assert.equal(cover.hidden, false);
+  assert.equal(dots.children.length, 2);
+  assert.equal(image.src, '/fotos/missionaria-dalva/crianca01.jpg');
+  next.emit('click');
+  assert.equal(image.src, '/fotos/missionaria-dalva/crianca2.jpg');
+
+  // Alterna para a foto de Chirra
+  highlights[6].emit('click');
+  assert.equal(video.hidden, true);
+  assert.equal(cover.hidden, false);
+  assert.equal(image.src, '/fotos/missionaria-dalva/vilamatheo-chirrafoto.jpg');
+
+  // Retorna para o primeiro vídeo
+  highlights[0].emit('click');
+  assert.equal(video.src, '/fotos/missionaria-dalva/colirio-olhos.mp4');
+  assert.equal(video.poster, '/fotos/missionaria-dalva/colirio-olhos-poster.jpg');
+  assert.equal(video.hidden, false);
+  assert.equal(cover.hidden, true);
 });

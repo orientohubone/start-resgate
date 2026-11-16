@@ -50,6 +50,194 @@ window.START_RESGATE = {
       }
     },
     {
+      "src": "/fotos/missionaria-dalva/pregacao-aldeia.mp4",
+      "width": 480,
+      "height": 864,
+      "title": {
+        "pt": "Ministração ao ar livre na Aldeia de Salinas · África",
+        "en": "Open-air preaching in Salinas Village · Africa",
+        "es": "Predicación al aire libre en la Aldea de Salinas · África",
+        "fr": "Prédication en plein air dans le village de Salinas · Afrique",
+        "sw": "Mahubiri ya nje katika Kijiji cha Salinas · Afrika"
+      },
+      "label": {
+        "pt": "Mensagem e fé",
+        "en": "Message and faith",
+        "es": "Mensaje y fe",
+        "fr": "Message et foi",
+        "sw": "Ujumbe na imani"
+      },
+      "reflection": {
+        "pt": "Na Aldeia de Salinas, no Malawi (África), a ministração acontece ao ar livre. Não há bancos, cadeiras ou qualquer estrutura: o chão de terra batida é onde todos se assentam. Ali, na mais pura simplicidade, a Palavra de Deus é anunciada com amor e poder, alcançando corações atentos e sedentos de esperança.",
+        "en": "In Salinas Village, Malawi (Africa), preaching takes place out in the open air. There are no benches, chairs, or physical structures: the bare earth is where everyone sits together. There, in purest simplicity, the Word of God is proclaimed with love and power, touching attentive hearts longing for hope.",
+        "es": "En la Aldea de Salinas, en Malaui (África), la predicación se realiza al aire libre. No hay bancos, sillas ni ninguna estructura: la tierra firme es donde todos se sientan juntos. Allí, en la más pura sencillez, la Palabra de Dios se proclama con amor y poder, alcanzando corazones atentos y sedientos de esperanza.",
+        "fr": "Dans le village de Salinas, au Malawi (Afrique), la prédication se déroule en plein air. Il n’y a ni bancs, ni chaises, ni abri : la terre battue est le lieu où chacun s’assoit. Là, dans la plus pure simplicité, la Parole de Dieu est proclamée avec amour et ferveur, touchant des cœurs attentifs et assoiffés d’espérance.",
+        "sw": "Katika Kijiji cha Salinas, Malawi (Afrika), mahubiri yanafanyika chini ya anga wazi. Hakuna viti, mabenchi wala jengo lolote: ardhi ndipo mahali ambapo kila mtu anaketi pamoja. Hapo, katika unyenyekevu mkuu, Neno la Mungu linatangazwa kwa upendo na uwezo, likigusa mioyo inayotamani tumaini."
+      },
+      "caption": {
+        "pt": "Aldeia de Salinas, Malawi · Ministração ao ar livre registrada pela Missionária Dalva Miguel",
+        "en": "Salinas Village, Malawi · Open-air preaching recorded by Missionary Dalva Miguel",
+        "es": "Aldea de Salinas, Malaui · Predicación al aire libre registrada por la Misionera Dalva Miguel",
+        "fr": "Village de Salinas, Malawi · Prédication en plein air enregistrée par la missionnaire Dalva Miguel",
+        "sw": "Kijiji cha Salinas, Malawi · Mahubiri ya nje yaliyorekodiwa na Mmishenari Dalva Miguel"
+      },
+      "watch": {
+        "pt": "Assista à ministração na Aldeia de Salinas.",
+        "en": "Watch the preaching in Salinas Village.",
+        "es": "Mira la predicación en la Aldea de Salinas.",
+        "fr": "Regardez la prédication dans le village de Salinas.",
+        "sw": "Tazama mahubiri katika Kijiji cha Salinas."
+      },
+      "fallback": {
+        "pt": "Abrir o vídeo da ministração na Aldeia de Salinas",
+        "en": "Open the preaching video from Salinas Village",
+        "es": "Abrir el video de la predicación en la Aldea de Salinas",
+        "fr": "Ouvrir la vidéo de la prédication dans le village de Salinas",
+        "sw": "Fungua video ya mahubiri katika Kijiji cha Salinas"
+      }
+    },
+    {
+      "src": "/fotos/missionaria-dalva/alegria-aldeia.mp4",
+      "width": 720,
+      "height": 1280,
+      "title": {
+        "pt": "Alegria na Aldeia de Tandaboso · Alimento físico e espiritual",
+        "en": "Joy in Tandaboso Village · Physical and spiritual nourishment",
+        "es": "Alegría en la Aldea de Tandaboso · Alimento físico y espiritual",
+        "fr": "Joie dans le village de Tandaboso · Nourriture physique et spirituelle",
+        "sw": "Furaha katika Kijiji cha Tandaboso · Chakula cha kimwili na cha kiroho"
+      },
+      "label": {
+        "pt": "Celebração e serviço",
+        "en": "Celebration and service",
+        "es": "Celebración y servicio",
+        "fr": "Célébration et service",
+        "sw": "Sherehe na huduma"
+      },
+      "reflection": {
+        "pt": "Para alcançar a Aldeia de Tandaboso, a jornada exige caminhar mais de 5 km a pé por trilhas e realizar travessias de barco pelo rio, levando mantimento físico e alimento espiritual para a comunidade. Quando a missão chega, todo o cansaço do caminho se transforma em celebração: as crianças e famílias nos recebem com cânticos, dança e uma alegria contagiante que transborda gratidão.",
+        "en": "Reaching Tandaboso Village requires walking more than 5 km along rural paths and crossing the river by boat, carrying both physical relief and spiritual nourishment to the community. When we arrive, every ounce of fatigue turns into celebration: children and families welcome us with singing, dancing, and an infectious joy overflowing with gratitude.",
+        "es": "Para llegar a la Aldea de Tandaboso, el viaje exige caminar más de 5 km a pie por senderos y cruzar el río en barca, llevando provisiones físicas y alimento espiritual a la comunidad. Al llegar, todo el cansancio del camino se transforma en celebración: los niños y las familias nos reciben con cantos, bailes y una alegría contagiosa que desborda gratitud.",
+        "fr": "Pour rejoindre le village de Tandaboso, le voyage exige de marcher plus de 5 km sur des sentiers et de traverser la rivière en barque, afin d’apporter un soutien matériel et une nourriture spirituelle à la communauté. À l’arrivée, toute la fatigue du chemin se transforme en célébration : enfants et familles nous accueillent avec des chants, des danses et une joie communicative pleine de reconnaissance.",
+        "sw": "Kufika katika Kijiji cha Tandaboso, safari inahitaji kutembea zaidi ya kilomita 5 kwa miguu kwenye njia za mashambani na kuvuka mto kwa mashua, tukileta misaada ya kimwili na chakula cha kiroho kwa jamii. Tunapofika, uchovu wote wa njiani unageuka kuwa sherehe: watoto na familia wanatukaribisha kwa nyimbo, dansi na furaha kuu iliyojaa shukrani."
+      },
+      "caption": {
+        "pt": "Aldeia de Tandaboso · Chegada com mantimentos e louvor comunitário registrado pela Missionária Dalva Miguel",
+        "en": "Tandaboso Village · Arrival with supplies and community praise recorded by Missionary Dalva Miguel",
+        "es": "Aldea de Tandaboso · Llegada con provisiones y alabanza comunitaria registrada por la Misionera Dalva Miguel",
+        "fr": "Village de Tandaboso · Arrivée avec les vivres et louange communautaire enregistrée par la missionnaire Dalva Miguel",
+        "sw": "Kijiji cha Tandaboso · Kuwasili na misaada na sifa za jamii zilizorekodiwa na Mmishenari Dalva Miguel"
+      },
+      "watch": {
+        "pt": "Assista à alegria da Aldeia de Tandaboso.",
+        "en": "Watch the joy in Tandaboso Village.",
+        "es": "Mira la alegría de la Aldea de Tandaboso.",
+        "fr": "Regardez la joie du village de Tandaboso.",
+        "sw": "Tazama furaha ya Kijiji cha Tandaboso."
+      },
+      "fallback": {
+        "pt": "Abrir o vídeo da alegria na Aldeia de Tandaboso",
+        "en": "Open the joy video from Tandaboso Village",
+        "es": "Abrir el video de la alegría en la Aldea de Tandaboso",
+        "fr": "Ouvrir la vidéo de la joie dans le village de Tandaboso",
+        "sw": "Fungua video ya furaha katika Kijiji cha Tandaboso"
+      }
+    },
+    {
+      "src": "/fotos/missionaria-dalva/malawe-vilamatheo.mp4",
+      "width": 720,
+      "height": 1280,
+      "title": {
+        "pt": "Saúde física e espiritual na Aldeia de Matheo · Malawi",
+        "en": "Physical and spiritual health in Matheo Village · Malawi",
+        "es": "Salud física y espiritual en la Aldea de Matheo · Malaui",
+        "fr": "Santé physique et spirituelle dans le village de Matheo · Malawi",
+        "sw": "Afya ya kimwili na kiroho katika Kijiji cha Matheo · Malawi"
+      },
+      "label": {
+        "pt": "Alimento e fé",
+        "en": "Food and faith",
+        "es": "Alimento y fe",
+        "fr": "Nourriture et foi",
+        "sw": "Chakula na imani"
+      },
+      "reflection": {
+        "pt": "O cuidado missionário abraça a vida por inteiro: saúde física e saúde espiritual caminham juntas. Na Aldeia de Matheo, no Malawi, a comunidade enfrentava uma escassez tão profunda que muitos comiam apenas uma vez por semana. Hoje, graças ao apoio e à dedicação contínua, as famílias recebem refeições regulares e nutritivas, transformando o sofrimento em vida renovada e fortalecendo a fé de todo o povo.",
+        "en": "Missionary care embraces life as a whole: physical health and spiritual well-being walk hand in hand. In Matheo Village, Malawi, the community once faced such deep scarcity that many ate only once a week. Today, thanks to continuous support and dedication, families receive regular, nourishing meals, turning suffering into renewed life and strengthening the faith of the entire community.",
+        "es": "El cuidado misionero abraza la vida por entero: la salud física y la salud espiritual caminan de la mano. En la Aldea de Matheo, en Malaui, la comunidad enfrentaba una escasez tan profunda que muchos comían solo una vez por semana. Hoy, gracias al apoyo y a la dedicación constante, las familias reciben comidas regulares y nutritivas, transformando el sufrimiento en vida renovada y fortaleciendo la fe de todo el pueblo.",
+        "fr": "L’attention missionnaire embrasse la vie tout entière : santé physique et santé spirituelle vont de pair. Dans le village de Matheo, au Malawi, la communauté affrontait une pénurie si profonde que beaucoup ne mangeaient qu’une fois par semaine. Aujourd’hui, grâce à un soutien et un dévouement continus, les familles reçoivent des repas réguliers et nourrissants, transformant la souffrance en vie nouvelle et affermissant la foi de tout le village.",
+        "sw": "Huduma ya umishenari inajumuisha maisha kwa ujumla: afya ya kimwili na ustawi wa kiroho huenda pamoja. Katika Kijiji cha Matheo, Malawi, jamii ilikabiliwa na uhaba mkubwa kiasi kwamba wengi walikula mara moja tu kwa wiki. Leo, shukrani kwa msaada na kujitolea endelevu, familia zinapokea milo ya kawaida na yenye lishe, ikibadilisha mateso kuwa maisha mapya na kuimarisha imani ya watu wote."
+      },
+      "caption": {
+        "pt": "Aldeia de Matheo, Malawi · Ações de nutrição e cuidado registradas pela Missionária Dalva Miguel",
+        "en": "Matheo Village, Malawi · Nutrition and care outreach recorded by Missionary Dalva Miguel",
+        "es": "Aldea de Matheo, Malaui · Acciones de nutrición y cuidado registradas por la Misionera Dalva Miguel",
+        "fr": "Village de Matheo, Malawi · Actions de nutrition et d’aide enregistrées par la missionnaire Dalva Miguel",
+        "sw": "Kijiji cha Matheo, Malawi · Huduma za lishe na matunzo zilizorekodiwa na Mmishenari Dalva Miguel"
+      },
+      "watch": {
+        "pt": "Assista ao cuidado na Aldeia de Matheo.",
+        "en": "Watch the outreach in Matheo Village.",
+        "es": "Mira la atención en la Aldea de Matheo.",
+        "fr": "Regardez les actions dans le village de Matheo.",
+        "sw": "Tazama huduma katika Kijiji cha Matheo."
+      },
+      "fallback": {
+        "pt": "Abrir o vídeo da Aldeia de Matheo",
+        "en": "Open the Matheo Village video",
+        "es": "Abrir el video de la Aldea de Matheo",
+        "fr": "Ouvrir la vidéo du village de Matheo",
+        "sw": "Fungua video ya Kijiji cha Matheo"
+      }
+    },
+    {
+      "src": "/fotos/missionaria-dalva/vilamatheo-chirra.mp4",
+      "width": 720,
+      "height": 1280,
+      "title": {
+        "pt": "O alimento Chirra na Aldeia de Matheo · Malawi",
+        "en": "The Chirra meal in Matheo Village · Malawi",
+        "es": "El alimento Chirra en la Aldea de Matheo · Malaui",
+        "fr": "Le repas Chirra dans le village de Matheo · Malawi",
+        "sw": "Chakula cha Chirra katika Kijiji cha Matheo · Malawi"
+      },
+      "label": {
+        "pt": "Alimento e partilha",
+        "en": "Food and fellowship",
+        "es": "Alimento y entrega",
+        "fr": "Nourriture et partage",
+        "sw": "Chakula na ushirika"
+      },
+      "reflection": {
+        "pt": "O chirra é o alimento preparado com amor para nutrir a Aldeia de Matheo e romper o ciclo da fome extrema. Ver famílias que antes comiam apenas uma vez por semana agora recebendo refeições quentes e nutritivas, alimentadas e ouvindo sobre o amor de Cristo, é a certeza de que a compaixão transforma realidades. Cuidar do corpo é abrir caminho para que a alma encontre esperança e paz.",
+        "en": "Chirra is the traditional meal lovingly prepared to nourish Matheo Village and break the cycle of extreme hunger. Seeing families who once ate only once a week now receiving hot, nutritious meals, well fed and hearing of Christ’s love, confirms that compassion transforms lives. Caring for the body opens the path for the soul to find hope and lasting peace.",
+        "es": "El chirra es el alimento preparado con amor para nutrir a la Aldea de Matheo y romper el ciclo del hambre extrema. Ver a familias que antes comían solo una vez por semana recibiendo ahora comidas calientes y nutritivas, alimentadas y escuchando del amor de Cristo, confirma que la compasión transforma realidades. Cuidar el cuerpo abre el camino para que el alma halle esperanza y paz.",
+        "fr": "Le chirra est le repas préparé avec amour pour nourrir le village de Matheo et briser l’engrenage de la faim extrême. Voir des familles qui ne mangeaient autrefois qu’une fois par semaine recevoir des repas chauds et nourrissants, rassasiées et découvrant l’amour du Christ, prouve que la compassion transforme des vies. Prendre soin du corps ouvre le chemin pour que l’âme trouve espérance et paix.",
+        "sw": "Chirra ni chakula cha kitamaduni kinachoandaliwa kwa upendo kulisha Kijiji cha Matheo na kuvunja mzunguko wa njaa kali. Kuona familia zilizokuwa zikila mara moja tu kwa wiki sasa zikipokea milo ya moto na yenye lishe, zikila na kusikia kuhusu upendo wa Kristo, kunathibitisha kwamba huruma inabadilisha maisha. Kujali mwili hufungua njia kwa nafsi kupata tumaini na amani."
+      },
+      "caption": {
+        "pt": "Aldeia de Matheo, Malawi · Preparo e distribuição do alimento Chirra registrado pela Missionária Dalva Miguel",
+        "en": "Matheo Village, Malawi · Preparation and distribution of the Chirra meal recorded by Missionary Dalva Miguel",
+        "es": "Aldea de Matheo, Malaui · Preparación y distribución del alimento Chirra registrado por la Misionera Dalva Miguel",
+        "fr": "Village de Matheo, Malawi · Préparation et distribution du repas Chirra enregistrées par la missionnaire Dalva Miguel",
+        "sw": "Kijiji cha Matheo, Malawi · Maandalizi na ugawaji wa chakula cha Chirra uliorekodiwa na Mmishenari Dalva Miguel"
+      },
+      "watch": {
+        "pt": "Assista à partilha do alimento Chirra.",
+        "en": "Watch the sharing of the Chirra meal.",
+        "es": "Mira la distribución del alimento Chirra.",
+        "fr": "Regardez le partage du repas Chirra.",
+        "sw": "Tazama ugawaji wa chakula cha Chirra."
+      },
+      "fallback": {
+        "pt": "Abrir o vídeo do alimento Chirra",
+        "en": "Open the Chirra meal video",
+        "es": "Abrir el video del alimento Chirra",
+        "fr": "Ouvrir la vidéo du repas Chirra",
+        "sw": "Fungua video ya chakula cha Chirra"
+      }
+    },
+    {
       "src": "/fotos/aldeia-linvuso.mp4",
       "width": 1280,
       "height": 720,
@@ -753,11 +941,294 @@ window.START_RESGATE = {
           'Application délicate de collyre dans les yeux d’une femme âgée du village, avec des gants de protection et des enfants attentifs autour.',
           'Upakaji wa uangalifu wa matone ya macho kwa mwanamke mzee wa kijijini, kwa kutumia glavu huku watoto wakitazama kwa makini.'
         )
+      },
+      {
+        photo: '/fotos/missionaria-dalva/pregacao-aldeia-poster.jpg',
+        video: '/fotos/missionaria-dalva/pregacao-aldeia.mp4',
+        sequence: 'dalva-pregacao',
+        tabTitle: localized(
+          'Pregação na aldeia',
+          'Village preaching',
+          'Predicación en la aldea',
+          'Prédication au village',
+          'Mahubiri kijijini'
+        ),
+        title: localized(
+          'Ministração ao ar livre na Aldeia de Salinas · África',
+          'Open-air preaching in Salinas Village · Africa',
+          'Predicación al aire libre en la Aldea de Salinas · África',
+          'Prédication en plein air dans le village de Salinas · Afrique',
+          'Mahubiri ya nje katika Kijiji cha Salinas · Afrika'
+        ),
+        caption: localized(
+          'Aldeia de Salinas, Malawi · Ministração ao ar livre registrada pela Missionária Dalva Miguel',
+          'Salinas Village, Malawi · Open-air preaching recorded by Missionary Dalva Miguel',
+          'Aldea de Salinas, Malaui · Predicación al aire libre registrada por la Misionera Dalva Miguel',
+          'Village de Salinas, Malawi · Prédication en plein air enregistrée par la missionnaire Dalva Miguel',
+          'Kijiji cha Salinas, Malawi · Mahubiri ya nje yaliyorekodiwa na Mmishenari Dalva Miguel'
+        ),
+        reflection: localized(
+          'Na Aldeia de Salinas, no Malawi (África), a ministração acontece ao ar livre. Não há bancos, cadeiras ou qualquer estrutura: o chão de terra batida é onde todos se assentam. Ali, na mais pura simplicidade, a Palavra de Deus é anunciada com amor e poder, alcançando corações atentos e sedentos de esperança.',
+          'In Salinas Village, Malawi (Africa), preaching takes place out in the open air. There are no benches, chairs, or physical structures: the bare earth is where everyone sits together. There, in purest simplicity, the Word of God is proclaimed with love and power, touching attentive hearts longing for hope.',
+          'En la Aldea de Salinas, en Malaui (África), la predicación se realiza al aire libre. No hay bancos, sillas ni ninguna estructura: la tierra firme es donde todos se sientan juntos. Allí, en la más pura sencillez, la Palabra de Dios se proclama con amor y poder, alcanzando corazones atentos y sedientos de esperanza.',
+          'Dans le village de Salinas, au Malawi (Afrique), la prédication se déroule en plein air. Il n’y a ni bancs, ni chaises, ni abri : la terre battue est le lieu où chacun s’assoit. Là, dans la plus pure simplicité, la Parole de Dieu est proclamée avec amour et ferveur, touchant des cœurs attentifs et assoiffés d’espérance.',
+          'Katika Kijiji cha Salinas, Malawi (Afrika), mahubiri yanafanyika chini ya anga wazi. Hakuna viti, mabenchi wala jengo lolote: ardhi ndipo mahali ambapo kila mtu anaketi pamoja. Hapo, katika unyenyekevu mkuu, Neno la Mungu linatangazwa kwa upendo na uwezo, likigusa mioyo inayotamani tumaini.'
+        ),
+        alt: localized(
+          'Encontro comunitário ao ar livre na Aldeia de Salinas, com moradores sentados no chão ouvindo atentamente a ministração da Palavra.',
+          'Open-air community gathering in Salinas Village, with residents sitting on the ground listening attentively to the preaching of the Word.',
+          'Reunión comunitaria al aire libre en la Aldea de Salinas, con los habitantes sentados en el suelo escuchando atentamente la predicación de la Palabra.',
+          'Rassemblement communautaire en plein air dans le village de Salinas, les villageois assis par terre écoutant attentivement la prédication de la Parole.',
+          'Mkutano wa jamii chini ya anga wazi katika Kijiji cha Salinas, wenyeji wakiwa wameketi ardhini wakisikiliza kwa makini mahubiri ya Neno.'
+        )
+      },
+      {
+        photo: '/fotos/missionaria-dalva/alegria-aldeia-poster.jpg',
+        video: '/fotos/missionaria-dalva/alegria-aldeia.mp4',
+        sequence: 'dalva-alegria',
+        tabTitle: localized(
+          'Alegria em Tandaboso',
+          'Joy in Tandaboso',
+          'Alegría en Tandaboso',
+          'Joie à Tandaboso',
+          'Furaha huko Tandaboso'
+        ),
+        title: localized(
+          'Alegria na Aldeia de Tandaboso · Alimento físico e espiritual',
+          'Joy in Tandaboso Village · Physical and spiritual nourishment',
+          'Alegría en la Aldea de Tandaboso · Alimento físico y espiritual',
+          'Joie dans le village de Tandaboso · Nourriture physique et spirituelle',
+          'Furaha katika Kijiji cha Tandaboso · Chakula cha kimwili na cha kiroho'
+        ),
+        caption: localized(
+          'Aldeia de Tandaboso · Chegada com mantimentos e louvor comunitário registrado pela Missionária Dalva Miguel',
+          'Tandaboso Village · Arrival with supplies and community praise recorded by Missionary Dalva Miguel',
+          'Aldea de Tandaboso · Llegada con provisiones y alabanza comunitaria registrada por la Misionera Dalva Miguel',
+          'Village de Tandaboso · Arrivée avec les vivres et louange communautaire enregistrée par la missionnaire Dalva Miguel',
+          'Kijiji cha Tandaboso · Kuwasili na misaada na sifa za jamii zilizorekodiwa na Mmishenari Dalva Miguel'
+        ),
+        reflection: localized(
+          'Para alcançar a Aldeia de Tandaboso, a jornada exige caminhar mais de 5 km a pé por trilhas e realizar travessias de barco pelo rio, levando mantimento físico e alimento espiritual para a comunidade. Quando a missão chega, todo o cansaço do caminho se transforma em celebração: as crianças e famílias nos recebem com cânticos, dança e uma alegria contagiante que transborda gratidão.',
+          'Reaching Tandaboso Village requires walking more than 5 km along rural paths and crossing the river by boat, carrying both physical relief and spiritual nourishment to the community. When we arrive, every ounce of fatigue turns into celebration: children and families welcome us with singing, dancing, and an infectious joy overflowing with gratitude.',
+          'Para llegar a la Aldea de Tandaboso, el viaje exige caminar más de 5 km a pie por senderos y cruzar el río en barca, llevando provisiones físicas y alimento espiritual a la comunidad. Al llegar, todo el cansancio del camino se transforma en celebración: los niños y las familias nos reciben con cantos, bailes y una alegría contagiosa que desborda gratitud.',
+          'Pour rejoindre le village de Tandaboso, le voyage exige de marcher plus de 5 km sur des sentiers et de traverser la rivière en barque, afin d’apporter un soutien matériel et une nourriture spirituelle à la communauté. À l’arrivée, toute la fatigue du chemin se transforme en célébration : enfants et familles nous accueillent avec des chants, des danses et une joie communicative pleine de reconnaissance.',
+          'Kufika katika Kijiji cha Tandaboso, safari inahitaji kutembea zaidi ya kilomita 5 kwa miguu kwenye njia za mashambani na kuvuka mto kwa mashua, tukileta misaada ya kimwili na chakula cha kiroho kwa jamii. Tunapofika, uchovu wote wa njiani unageuka kuwa sherehe: watoto na familia wanatukaribisha kwa nyimbo, dansi na furaha kuu iliyojaa shukrani.'
+        ),
+        alt: localized(
+          'Crianças e moradores da Aldeia de Tandaboso cantando e celebrando com alegria a chegada da missão com mantimentos.',
+          'Children and residents of Tandaboso Village singing and joyfully celebrating the arrival of the mission with supplies.',
+          'Niños y habitantes de la Aldea de Tandaboso cantando y celebrando con alegría la llegada de la misión con provisiones.',
+          'Enfants et villageois de Tandaboso chantant et célébrant avec joie l’arrivée de la mission apportant des vivres.',
+          'Watoto na wanakijiji wa Tandaboso wakiimba na kusherehekea kwa furaha kuwasili kwa misheni na misaada.'
+        )
+      },
+      {
+        photo: '/fotos/missionaria-dalva/malawe-vilamatheo-poster.jpg',
+        video: '/fotos/missionaria-dalva/malawe-vilamatheo.mp4',
+        sequence: 'dalva-vilamatheo',
+        tabTitle: localized(
+          'Alimento em Vila Matheo',
+          'Food in Vila Matheo',
+          'Alimento en Vila Matheo',
+          'Nourriture à Vila Matheo',
+          'Chakula huko Vila Matheo'
+        ),
+        title: localized(
+          'Saúde física e espiritual na Aldeia de Matheo · Malawi',
+          'Physical and spiritual health in Matheo Village · Malawi',
+          'Salud física y espiritual en la Aldea de Matheo · Malaui',
+          'Santé physique et spirituelle dans le village de Matheo · Malawi',
+          'Afya ya kimwili na kiroho katika Kijiji cha Matheo · Malawi'
+        ),
+        caption: localized(
+          'Aldeia de Matheo, Malawi · Ações de nutrição e cuidado registradas pela Missionária Dalva Miguel',
+          'Matheo Village, Malawi · Nutrition and care outreach recorded by Missionary Dalva Miguel',
+          'Aldea de Matheo, Malaui · Acciones de nutrición y cuidado registradas por la Misionera Dalva Miguel',
+          'Village de Matheo, Malawi · Actions de nutrition et d’aide enregistrées par la missionnaire Dalva Miguel',
+          'Kijiji cha Matheo, Malawi · Huduma za lishe na matunzo zilizorekodiwa na Mmishenari Dalva Miguel'
+        ),
+        reflection: localized(
+          'O cuidado missionário abraça a vida por inteiro: saúde física e saúde espiritual caminham juntas. Na Aldeia de Matheo, no Malawi, a comunidade enfrentava uma escassez tão profunda que muitos comiam apenas uma vez por semana. Hoje, graças ao apoio e à dedicação contínua, as famílias recebem refeições regulares e nutritivas, transformando o sofrimento em vida renovada e fortalecendo a fé de todo o povo.',
+          'Missionary care embraces life as a whole: physical health and spiritual well-being walk hand in hand. In Matheo Village, Malawi, the community once faced such deep scarcity that many ate only once a week. Today, thanks to continuous support and dedication, families receive regular, nourishing meals, turning suffering into renewed life and strengthening the faith of the entire community.',
+          'El cuidado misionero abraza la vida por entero: la salud física y la salud espiritual caminan de la mano. En la Aldea de Matheo, en Malaui, la comunidad enfrentaba una escasez tan profunda que muchos comían solo una vez por semana. Hoy, gracias al apoyo y a la dedicación constante, las familias reciben comidas regulares y nutritivas, transformando el sufrimiento en vida renovada y fortaleciendo la fe de todo el pueblo.',
+          'L’attention missionnaire embrasse la vie tout entière : santé physique et santé spirituelle vont de pair. Dans le village de Matheo, au Malawi, la communauté affrontait une pénurie si profonde que beaucoup ne mangeaient qu’une fois par semaine. Aujourd’hui, grâce à un soutien et un dévouement continus, les familles reçoivent des repas réguliers et nourrissants, transformant la souffrance en vie nouvelle et affermissant la foi de tout le village.',
+          'Huduma ya umishenari inajumuisha maisha kwa ujumla: afya ya kimwili na ustawi wa kiroho huenda pamoja. Katika Kijiji cha Matheo, Malawi, jamii ilikabiliwa na uhaba mkubwa kiasi kwamba wengi walikula mara moja tu kwa wiki. Leo, shukrani kwa msaada na kujitolea endelevu, familia zinapokea milo ya kawaida na yenye lishe, ikibadilisha mateso kuwa maisha mapya na kuimarisha imani ya watu wote.'
+        ),
+        alt: localized(
+          'Comunidade da Aldeia de Matheo reunida recebendo alimento e assistência com a equipe missionária.',
+          'Community of Matheo Village gathered, receiving food and assistance alongside the mission team.',
+          'Comunidad de la Aldea de Matheo reunida recibiendo alimento y asistencia con el equipo misionero.',
+          'Communauté du village de Matheo réunie recevant nourriture et assistance avec l’équipe missionnaire.',
+          'Jamii ya Kijiji cha Matheo ikiwa imekusanyika ikipokea chakula na msaada kutoka kwa timu ya misheni.'
+        )
+      },
+      {
+        photo: '/fotos/missionaria-dalva/vilamatheo-chirra-poster.jpg',
+        video: '/fotos/missionaria-dalva/vilamatheo-chirra.mp4',
+        sequence: 'dalva-chirra-video',
+        tabTitle: localized(
+          'O alimento Chirra',
+          'Chirra nourishment',
+          'El alimento Chirra',
+          'Le repas Chirra',
+          'Chakula cha Chirra'
+        ),
+        title: localized(
+          'O alimento Chirra na Aldeia de Matheo · Malawi',
+          'The Chirra meal in Matheo Village · Malawi',
+          'El alimento Chirra en la Aldea de Matheo · Malaui',
+          'Le repas Chirra dans le village de Matheo · Malawi',
+          'Chakula cha Chirra katika Kijiji cha Matheo · Malawi'
+        ),
+        caption: localized(
+          'Aldeia de Matheo, Malawi · Preparo e distribuição do alimento Chirra registrado pela Missionária Dalva Miguel',
+          'Matheo Village, Malawi · Preparation and distribution of the Chirra meal recorded by Missionary Dalva Miguel',
+          'Aldea de Matheo, Malaui · Preparación y distribución del alimento Chirra registrado por la Misionera Dalva Miguel',
+          'Village de Matheo, Malawi · Préparation et distribution du repas Chirra enregistrées par la missionnaire Dalva Miguel',
+          'Kijiji cha Matheo, Malawi · Maandalizi na ugawaji wa chakula cha Chirra uliorekodiwa na Mmishenari Dalva Miguel'
+        ),
+        reflection: localized(
+          'O chirra é o alimento preparado com amor para nutrir a Aldeia de Matheo e romper o ciclo da fome extrema. Ver famílias que antes comiam apenas uma vez por semana agora recebendo refeições quentes e nutritivas, alimentadas e ouvindo sobre o amor de Cristo, é a certeza de que a compaixão transforma realidades. Cuidar do corpo é abrir caminho para que a alma encontre esperança e paz.',
+          'Chirra is the traditional meal lovingly prepared to nourish Matheo Village and break the cycle of extreme hunger. Seeing families who once ate only once a week now receiving hot, nutritious meals, well fed and hearing of Christ’s love, confirms that compassion transforms lives. Caring for the body opens the path for the soul to find hope and lasting peace.',
+          'El chirra es el alimento preparado con amor para nutrir a la Aldea de Matheo y romper el ciclo del hambre extrema. Ver a familias que antes comían solo una vez por semana recibiendo ahora comidas calientes y nutritivas, alimentadas y escuchando del amor de Cristo, confirma que la compasión transforma realidades. Cuidar el cuerpo abre el camino para que el alma halle esperanza y paz.',
+          'Le chirra est le repas préparé avec amour pour nourrir le village de Matheo et briser l’engrenage de la faim extrême. Voir des familles qui ne mangeaient autrefois qu’une fois par semaine recevoir des repas chauds et nourrissants, rassasiées et découvrant l’amour du Christ, prouve que la compassion transforme des vies. Prendre soin du corps ouvre le chemin pour que l’âme trouve espérance et paix.',
+          'Chirra ni chakula cha kitamaduni kinachoandaliwa kwa upendo kulisha Kijiji cha Matheo na kuvunja mzunguko wa njaa kali. Kuona familia zilizokuwa zikila mara moja tu kwa wiki sasa zikipokea milo ya moto na yenye lishe, zikila na kusikia kuhusu upendo wa Kristo, kunathibitisha kwamba huruma inabadilisha maisha. Kujali mwili hufungua njia kwa nafsi kupata tumaini na amani.'
+        ),
+        alt: localized(
+          'Preparo e distribuição da refeição Chirra para as famílias da Aldeia de Matheo.',
+          'Preparation and distribution of the Chirra meal for families in Matheo Village.',
+          'Preparación y distribución de la comida Chirra para las familias de la Aldea de Matheo.',
+          'Préparation et distribution du repas Chirra pour les familles du village de Matheo.',
+          'Maandalizi na ugawaji wa chakula cha Chirra kwa familia za Kijiji cha Matheo.'
+        )
+      },
+      {
+        photo: '/fotos/missionaria-dalva/crianca01.jpg',
+        sequence: 'dalva-matheo-criancas',
+        tabTitle: localized(
+          'Crianças acolhidas',
+          'Welcomed children',
+          'Niños acogidos',
+          'Enfants accueillis',
+          'Watoto waliopokewa'
+        ),
+        title: localized(
+          'Olhares de esperança na Aldeia de Matheo',
+          'Eyes of hope in Matheo Village',
+          'Miradas de esperanza en la Aldea de Matheo',
+          'Regards d’espoir dans le village de Matheo',
+          'Macho ya tumaini katika Kijiji cha Matheo'
+        ),
+        caption: localized(
+          'Aldeia de Matheo, Malawi · Crianças da comunidade acolhidas pela missão (Registro 1 de 2)',
+          'Matheo Village, Malawi · Community children welcomed by the mission (Photo 1 of 2)',
+          'Aldea de Matheo, Malaui · Niños de la comunidad acogidos por la misión (Foto 1 de 2)',
+          'Village de Matheo, Malawi · Enfants de la communauté accueillis par la mission (Photo 1 sur 2)',
+          'Kijiji cha Matheo, Malawi · Watoto wa jamii waliopokewa na misheni (Picha 1 kati ya 2)'
+        ),
+        reflection: localized(
+          'O impacto da desnutrição afeta profundamente o desenvolvimento e a alegria das crianças. Na Aldeia de Matheo, cada refeição compartilhada devolve a energia, a saúde e o sorriso a meninos e meninas que antes viviam na incerteza do amanhã. É o cuidado físico gerando dignidade, e o afeto construindo um futuro com esperança.',
+          'The impact of malnutrition weighs heavily on children’s growth and joy. In Matheo Village, every shared meal restores strength, health and bright smiles to boys and girls who once lived with constant uncertainty. Physical care nurtures dignity, and genuine affection builds a future filled with hope.',
+          'El impacto de la desnutrición afecta profundamente el desarrollo y la alegría de los niños. En la Aldea de Matheo, cada comida compartida devuelve la fuerza, la salud y la sonrisa a niños y niñas que antes vivían en la incertidumbre. El cuidado físico genera dignidad y el afecto construye un porvenir con esperanza.',
+          'Les conséquences de la malnutrition pèsent lourdement sur la croissance et la joie des enfants. Dans le village de Matheo, chaque repas partagé redonne énergie, santé et sourires à des garçons et des filles qui vivaient dans l’incertitude. L’attention physique apporte de la dignité, et l’affection bâtit un avenir d’espérance.',
+          'Athari za utapiamlo huathiri sana makuzi na furaha ya watoto. Katika Kijiji cha Matheo, kila mlo unaoshirikiwa hurejesha nguvu, afya na tabasamu kwa watoto waliokuwa wakiishi katika wasiwasi. Matunzo ya kimwili huleta heshima, na upendo wa kweli hujenga maisha ya baadaye yenye tumaini.'
+        ),
+        alt: localized(
+          'Criança da Aldeia de Matheo com olhar sereno, vestindo camiseta e sendo acolhida pela missão.',
+          'Child from Matheo Village with a gentle expression, wearing a t-shirt and being cared for by the mission.',
+          'Niño de la Aldea de Matheo con mirada serena, vistiendo una camiseta y siendo acogido por la misión.',
+          'Enfant du village de Matheo au regard paisible, vêtu d’un t-shirt et entouré par la mission.',
+          'Mtoto kutoka Kijiji cha Matheo akiwa na utulivu, amevaa fulana na akitunzwa na misheni.'
+        )
+      },
+      {
+        photo: '/fotos/missionaria-dalva/crianca2.jpg',
+        sequence: 'dalva-matheo-criancas',
+        tabTitle: localized(
+          'Crianças acolhidas',
+          'Welcomed children',
+          'Niños acogidos',
+          'Enfants accueillis',
+          'Watoto waliopokewa'
+        ),
+        title: localized(
+          'Olhares de esperança na Aldeia de Matheo',
+          'Eyes of hope in Matheo Village',
+          'Miradas de esperanza en la Aldea de Matheo',
+          'Regards d’espoir dans le village de Matheo',
+          'Macho ya tumaini katika Kijiji cha Matheo'
+        ),
+        caption: localized(
+          'Aldeia de Matheo, Malawi · Crianças da comunidade acolhidas pela missão (Registro 2 de 2)',
+          'Matheo Village, Malawi · Community children welcomed by the mission (Photo 2 of 2)',
+          'Aldea de Matheo, Malaui · Niños de la comunidad acogidos por la misión (Foto 2 de 2)',
+          'Village de Matheo, Malawi · Enfants de la communauté accueillis par la mission (Photo 2 sur 2)',
+          'Kijiji cha Matheo, Malawi · Watoto wa jamii waliopokewa na misheni (Picha 2 kati ya 2)'
+        ),
+        reflection: localized(
+          'O impacto da desnutrição afeta profundamente o desenvolvimento e a alegria das crianças. Na Aldeia de Matheo, cada refeição compartilhada devolve a energia, a saúde e o sorriso a meninos e meninas que antes viviam na incerteza do amanhã. É o cuidado físico gerando dignidade, e o afeto construindo um futuro com esperança.',
+          'The impact of malnutrition weighs heavily on children’s growth and joy. In Matheo Village, every shared meal restores strength, health and bright smiles to boys and girls who once lived with constant uncertainty. Physical care nurtures dignity, and genuine affection builds a future filled with hope.',
+          'El impacto de la desnutrición afecta profundamente el desarrollo y la alegría de los niños. En la Aldea de Matheo, cada comida compartida devuelve la fuerza, la salud y la sonrisa a niños y niñas que antes vivían en la incertidumbre. El cuidado físico genera dignidad y el afecto construye un porvenir con esperanza.',
+          'Les conséquences de la malnutrition pèsent lourdement sur la croissance et la joie des enfants. Dans le village de Matheo, chaque repas partagé redonne énergie, santé et sourires à des garçons et des filles qui vivaient dans l’incertitude. L’attention physique apporte de la dignité, et l’affection bâtit un avenir d’espérance.',
+          'Athari za utapiamlo huathiri sana makuzi na furaha ya watoto. Katika Kijiji cha Matheo, kila mlo unaoshirikiwa hurejesha nguvu, afya na tabasamu kwa watoto waliokuwa wakiishi katika wasiwasi. Matunzo ya kimwili huleta heshima, na upendo wa kweli hujenga maisha ya baadaye yenye tumaini.'
+        ),
+        alt: localized(
+          'Criança da Aldeia de Matheo em meio à comunidade, com expressão atenta e acolhida.',
+          'Child from Matheo Village among the community, looking attentive and welcomed.',
+          'Niño de la Aldea de Matheo en medio de la comunidad, con expresión atenta y acogida.',
+          'Enfant du village de Matheo au sein de la communauté, le regard attentif et rassuré.',
+          'Mtoto kutoka Kijiji cha Matheo katikati ya jamii, akiwa na sura makini na akitunzwa.'
+        )
+      },
+      {
+        photo: '/fotos/missionaria-dalva/vilamatheo-chirrafoto.jpg',
+        sequence: 'dalva-matheo-chirrafoto',
+        tabTitle: localized(
+          'A refeição Chirra',
+          'The Chirra meal',
+          'La comida Chirra',
+          'Le repas Chirra',
+          'Mlo wa Chirra'
+        ),
+        title: localized(
+          'Partilha da refeição Chirra em Vila Matheo',
+          'Sharing the Chirra meal in Vila Matheo',
+          'Distribución de la comida Chirra en Vila Matheo',
+          'Partage du repas Chirra à Vila Matheo',
+          'Kushiriki mlo wa Chirra huko Vila Matheo'
+        ),
+        caption: localized(
+          'Aldeia de Matheo, Malawi · Famílias reunidas para a refeição Chirra registrada pela Missionária Dalva Miguel',
+          'Matheo Village, Malawi · Families gathered for the Chirra meal recorded by Missionary Dalva Miguel',
+          'Aldea de Matheo, Malaui · Familias reunidas para la comida Chirra registrada por la Misionera Dalva Miguel',
+          'Village de Matheo, Malawi · Familles rassemblées pour le repas Chirra enregistré par la missionnaire Dalva Miguel',
+          'Kijiji cha Matheo, Malawi · Familia zikiwa zimekusanyika kwa mlo wa Chirra uliorekodiwa na Mmishenari Dalva Miguel'
+        ),
+        reflection: localized(
+          'Estar presente onde a necessidade é mais urgente é a essência do Start Resgate. Na Aldeia de Matheo, a distribuição do alimento Chirra reúne as famílias em um momento de gratidão e comunhão: onde antes reinavam o desamparo e o vazio da fome, hoje há fartura, palavras de encorajamento e o testemunho vivo do cuidado de Deus na vida de cada pessoa.',
+          'Being present where the need is greatest is the heart of Start Resgate. In Matheo Village, the distribution of the Chirra meal brings families together in gratitude and fellowship: where helplessness and the void of hunger once prevailed, there is now abundance, encouraging words, and a living testimony of God’s care in every life.',
+          'Estar presente donde la necesidad es más urgente es el corazón de Start Resgate. En la Aldea de Matheo, la distribución del alimento Chirra reúne a las familias en un momento de gratitud y comunión: donde antes reinaban el desamparo y el vacío del hambre, hoy hay provisión, palabras de aliento y testimonio vivo del cuidado de Dios en la vida de cada persona.',
+          'Être présent là où le besoin est le plus urgent est l’essence de Start Resgate. Dans le village de Matheo, la distribution du repas Chirra rassemble les familles dans un moment de gratitude et de communion : là où régnaient l’impuissance et le vide de la faim, il y a désormais abondance, paroles d’encouragement et le témoignage vivant de l’amour de Dieu.',
+          'Kuwepo pale ambapo mahitaji ni makubwa zaidi ndiyo moyo wa Start Resgate. Katika Kijiji cha Matheo, ugawaji wa chakula cha Chirra huleta familia pamoja katika shukrani na ushirika: mahali ambapo upweke na njaa vilikuwa vikitawala, sasa kuna utele, maneno ya kutia moyo na ushuhuda hai wa matunzo ya Mungu katika maisha ya kila mmoja.'
+        ),
+        alt: localized(
+          'Famílias e crianças da Aldeia de Matheo reunidas para receber o alimento Chirra, acompanhadas pela Missionária Dalva Miguel.',
+          'Families and children of Matheo Village gathered to receive the Chirra meal, accompanied by Missionary Dalva Miguel.',
+          'Familias y niños de la Aldea de Matheo reunidos para recibir la comida Chirra, acompañados por la Misionera Dalva Miguel.',
+          'Familles et enfants du village de Matheo rassemblés pour recevoir le repas Chirra, accompagnés par la missionnaire Dalva Miguel.',
+          'Familia na watoto wa Kijiji cha Matheo wakiwa wamekusanyika kupokea chakula cha Chirra, wakiwa pamoja na Mmishenari Dalva Miguel.'
+        )
       }
     ],
     coverPhoto: '/fotos/missionaria-dalva/colirio-olhos-poster.jpg',
     highlightedPhotos: [
-      '/fotos/missionaria-dalva/colirio-olhos.mp4'
+      '/fotos/missionaria-dalva/colirio-olhos.mp4',
+      '/fotos/missionaria-dalva/pregacao-aldeia.mp4',
+      '/fotos/missionaria-dalva/alegria-aldeia.mp4',
+      '/fotos/missionaria-dalva/malawe-vilamatheo.mp4',
+      '/fotos/missionaria-dalva/vilamatheo-chirra.mp4',
+      '/fotos/missionaria-dalva/crianca01.jpg',
+      '/fotos/missionaria-dalva/vilamatheo-chirrafoto.jpg'
     ],
     featuredLabel: localized(
       'Registros de campo · Dalva Miguel',
