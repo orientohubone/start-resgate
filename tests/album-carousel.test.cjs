@@ -66,7 +66,7 @@ function setup(reduced = false) {
     clearInterval(id) { timers.delete(id); }, setTimeout() {}, clearTimeout() {}
   });
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../src/js/app.js'), 'utf8'), context);
-  return {album, cover, view, image, video, stage, dots, highlights, previous, next, lightbox, document, timers,
+  return {album, cover, view, image, video, stage, dots, highlights, previous, next, lightbox, document, timers, albumData,
     tick() { for (const callback of [...timers.values()]) callback(); }};
 }
 
@@ -83,7 +83,9 @@ test('a sequência da canoa alterna quatro fotos e volta ao início sem sair do 
 
 test('Linvuso mantém vídeo e dormitório na mesma sequência sem avançar durante o vídeo', () => {
   const app = setup();
-  app.highlights.at(-1).emit('click');
+  const linvusoIndex = app.albumData.photos.findIndex(photo => photo.video === '/fotos/aldeia-linvuso.mp4');
+  const linvusoHighlight = app.highlights.find(b => b.dataset.albumPreview === String(linvusoIndex));
+  linvusoHighlight.emit('click');
   assert.equal(app.video.src, '/fotos/aldeia-linvuso.mp4');
   assert.equal(app.video.hidden, false);
   assert.equal(app.video.preload, 'auto');
@@ -152,4 +154,21 @@ test('respeita movimento reduzido e pausa durante hover, foco, aba oculta ou mod
   assert.equal(app.timers.size, 0);
   app.cover.emit('blur');
   assert.equal(app.timers.size, 1);
+});
+
+test('a sequência do banheiro reúne as 4 fotos na mesma aba e alterna sem sair do relato', () => {
+  const app = setup();
+  const bathroomIndex = app.albumData.photos.findIndex(photo => photo.sequence === 'banheiro');
+  const bathroomHighlight = app.highlights.find(b => b.dataset.albumPreview === String(bathroomIndex));
+  bathroomHighlight.emit('click');
+  assert.equal(app.dots.children.length, 4);
+  assert.equal(app.image.src, '/fotos/banheiro/ba01.jpg');
+  app.next.emit('click');
+  assert.equal(app.image.src, '/fotos/banheiro/ba2.jpg');
+  app.next.emit('click');
+  assert.equal(app.image.src, '/fotos/banheiro/ba3.jpg');
+  app.next.emit('click');
+  assert.equal(app.image.src, '/fotos/banheiro/ba4.jpg');
+  app.next.emit('click');
+  assert.equal(app.image.src, '/fotos/banheiro/ba01.jpg');
 });
