@@ -5,3 +5,7 @@ Thumbs.db
 .env.*
 !.env.example
 .vercel/
+
+# Local documentary source material
+/public/fotos/filme-start-resgate/
+/dist/fotos/filme-start-resgate/

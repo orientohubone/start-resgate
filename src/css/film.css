@@ -1,0 +1,54 @@
+.mission-film {
+  color: #fff9eb;
+  background: linear-gradient(90deg, #110d09fa, #180e07d9 46%, #110d09ac),
+    url('/filme/no-dia-seguinte.webp') center 44% / cover #100f0d;
+  padding-block: clamp(54px, 7vw, 108px);
+}
+.film-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.55fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  column-gap: clamp(36px, 5vw, 80px);
+  row-gap: 28px;
+}
+.film-copy .eyebrow { color: #f3cf2c; margin-bottom: 18px; }
+.film-copy h2 { font-size: clamp(3.9rem, 5.7vw, 5.8rem); line-height: .92; letter-spacing: -.038em; }
+.film-copy h2 em { display: block; font: italic .92em/1 Georgia, serif; color: #ffdd7c; }
+.film-meta { display: flex; gap: 14px; align-items: center; margin: 24px 0 14px; font-size: .88rem; font-weight: 600; }
+.film-meta span { display: inline-flex; align-items: center; gap: 14px; }
+.film-meta span::before { content: ""; height: 4px; width: 4px; border-radius: 50%; background: #f58a1f; }
+.film-copy p { color: #e1dcd4; line-height: 1.65; margin: 0; max-width: 46ch; }
+.film-stage { grid-column: 2; grid-row: 1 / 3; align-self: center; position: relative; background: #000; aspect-ratio: 16/9; width: 100%; box-shadow: 0 20px 48px #0005; }
+.film-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.film-actions { display: flex; align-items: center; gap: 14px 24px; flex-wrap: wrap; }
+.film-watch { gap: 12px; }
+.film-watch svg { width: 21px; height: 21px; }
+.film-direct { padding-block: 8px; color: #fff9eb; font-size: .9rem; font-weight: 600; }
+.film-direct:hover { color: #ffdd7c; text-decoration: underline; }
+.film-direct span { color: #ffdd7c; margin-left: 2px; }
+.mission-film :focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.film-stage.film-expanded, .film-stage:fullscreen {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2147483646;
+  background: #000; padding: 0; aspect-ratio: auto;
+}
+.film-close {
+  display: none; position: absolute; top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left)); width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid #fff8; background: #111c; color: white; font: 32px/1 Arial,sans-serif; cursor: pointer;
+}
+.film-expanded .film-close, .film-stage:fullscreen .film-close { display: block; }
+body:has(.film-expanded) { overflow: hidden; }
+@media (max-width: 940px) {
+  .mission-film { background-image: linear-gradient(#110d09e8, #110d09d9), url('/filme/no-dia-seguinte.webp'); }
+  .film-layout { display: flex; flex-direction: column; align-items: stretch; gap: 24px; max-width: 760px; }
+  .film-copy h2 { font-size: clamp(2.9rem, 9.2vw, 4.4rem); }
+  .film-copy h2 em { display: inline; }
+  .film-copy p { max-width: 64ch; }
+  .film-meta { margin: 18px 0 10px; }
+}
+@media (max-width: 540px) {
+  .film-actions { justify-content: center; gap: 6px; }
+  .film-watch { width: 100%; padding-inline: 10px; text-align: center; }
+  .film-copy h2 { font-size: clamp(2.2rem, 9.6vw, 3.2rem); }
+}
