@@ -6,7 +6,7 @@ const trans=(value,lang)=> typeof value==='object' ? (value[lang]||value.pt||'')
 window.buildPage=function(lang){
 const t=window.TRANSLATIONS[lang]||window.TRANSLATIONS.pt,d=window.START_RESGATE,wa='https://wa.me/553288841701';
 const film=window.SITE_FILM[lang];
-const filmUrl='https://github.com/orientohubone/start-resgate/releases/download/filme-v1/Start-Resgate-No-dia-seguinte.mp4';
+const filmUrl='https://github.com/orientohubone/start-resgate/releases/download/filme-v2/Start-Resgate-No-dia-seguinte.mp4';
 const extra=window.SITE_LOCALE_EXTRAS[lang]||{},languages=window.SITE_LANGUAGES,selectedLanguage=languages.find(item=>item.code===lang);
 const title=(label,a,b)=>`<div><span class="eyebrow">${label}</span><h2>${a}<br><span>${b}</span></h2></div>`;
 const empty=(type,a,b)=>`<div class="empty-state"><span class="empty-icon">${icon(type)}</span><div><h3>${a}</h3><p>${b}</p></div></div>`;
@@ -34,7 +34,7 @@ return `<a class="skip-link" href="#main">${t.skip}</a><div class="topline"><div
     <div class="film-copy">
       <span class="eyebrow">${film.kind}</span>
       <h2 id="film-heading" lang="pt-BR">No dia <em>seguinte</em></h2>
-      <div class="film-meta"><time datetime="PT2M10S">02:10</time><span>${film.language}</span></div>
+      <div class="film-meta"><time datetime="PT2M35S">02:35</time><span>${film.language}</span></div>
       <p>${film.summary}</p>
     </div>
     <div class="film-stage">

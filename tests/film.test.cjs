@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const dist = path.resolve(__dirname, '../dist');
 
-const filmUrl = 'https://github.com/orientohubone/start-resgate/releases/download/filme-v1/Start-Resgate-No-dia-seguinte.mp4';
+const filmUrl = 'https://github.com/orientohubone/start-resgate/releases/download/filme-v2/Start-Resgate-No-dia-seguinte.mp4';
 
 for (const locale of ['', 'en', 'es', 'fr', 'sw']) {
   test('filme com controles e acesso direto em ' + (locale || 'pt'), () => {
