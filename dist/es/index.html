@@ -82,19 +82,19 @@ Brasil · África · Asia</span><p>Acoger. Compartir la fe. Caminar juntos.</p><
       <p>En la aldea de Mateu, la comida se acabó antes de que todos pudieran comer. Al día siguiente, el equipo volvió y alimentó a casi mil personas.</p>
     </div>
     <div class="film-stage">
-      <iframe id="mission-player" title="No dia seguinte — Start Resgate" loading="lazy"
-        src="https://drive.google.com/file/d/1-SGuX32IuEt9emFFfo4qbfR09jPY0hic/preview" width="1920" height="1080"
-        allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <button type="button" class="film-close" aria-label="Salir de pantalla completa">×</button>
+      <video id="mission-player" width="1920" height="1080" controls playsinline preload="none" poster="/filme/no-dia-seguinte.webp" aria-labelledby="film-heading">
+        <source src="https://github.com/orientohubone/start-resgate/releases/download/filme-v1/Start-Resgate-No-dia-seguinte.mp4" type="video/mp4">
+        <a href="https://github.com/orientohubone/start-resgate/releases/download/filme-v1/Start-Resgate-No-dia-seguinte.mp4">Abrir la película</a>
+      </video>
+      <button hidden type="button" class="film-play" aria-label="Abrir la película" aria-controls="mission-player">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.8v14.4L20 12z"/></svg>
+      </button>
     </div>
-    <div class="film-actions">
-    <a class="btn film-watch" href="https://drive.google.com/file/d/1-SGuX32IuEt9emFFfo4qbfR09jPY0hic/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-controls="mission-player">
+    <a class="btn film-watch" href="https://github.com/orientohubone/start-resgate/releases/download/filme-v1/Start-Resgate-No-dia-seguinte.mp4" aria-controls="mission-player">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><path fill="currentColor" stroke="none" d="M9 7.5 16 12l-7 4.5Z"/></svg>
       Ver en pantalla completa
     </a>
-    <a class="film-direct" href="https://drive.google.com/file/d/1-SGuX32IuEt9emFFfo4qbfR09jPY0hic/view?usp=sharing" target="_blank" rel="noopener noreferrer">Abrir en Drive <span aria-hidden="true">↗</span></a>
-    </div>
+    <dialog class="film-theater" aria-labelledby="film-heading"><button type="button" class="film-close" aria-label="Salir de pantalla completa">×</button></dialog>
   </div>
 </section>
 <section class="participation-band" aria-label="Sé parte de esta misión" id="secao-5" data-scroll-section tabindex="-1"><a href="#sobre"><img class="participation-photo" src="/fotos/chegada-africa/africa-im1.jpg" alt="" loading="lazy" width="720" height="720"><div class="participation-copy"><small class="participation-number" aria-hidden="true">01 / START RESGATE</small><span>Conoce el proyecto</span><p>La fe nos acerca. La presencia transforma.</p></div><div class="participation-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"

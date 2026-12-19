@@ -124,7 +124,7 @@ window.SITE_FILM = {
     "summary": "Na aldeia de Mateu, a comida acabou antes que todos pudessem comer. No dia seguinte, a equipe voltou e alimentou quase mil pessoas.",
     "watch": "Assistir em tela cheia",
     "close": "Sair da tela cheia",
-    "open": "Abrir no Drive",
+    "open": "Abrir o filme",
     "language": "Português"
   },
   "en": {
@@ -133,7 +133,7 @@ window.SITE_FILM = {
     "summary": "In the village of Mateu, the food ran out before everyone could eat. The next day, the team returned and fed nearly a thousand people.",
     "watch": "Watch in full screen",
     "close": "Exit full screen",
-    "open": "Open in Drive",
+    "open": "Open the film",
     "language": "Portuguese"
   },
   "es": {
@@ -142,7 +142,7 @@ window.SITE_FILM = {
     "summary": "En la aldea de Mateu, la comida se acabó antes de que todos pudieran comer. Al día siguiente, el equipo volvió y alimentó a casi mil personas.",
     "watch": "Ver en pantalla completa",
     "close": "Salir de pantalla completa",
-    "open": "Abrir en Drive",
+    "open": "Abrir la película",
     "language": "Portugués"
   },
   "fr": {
@@ -151,7 +151,7 @@ window.SITE_FILM = {
     "summary": "Dans le village de Mateu, il n’y avait pas assez à manger pour tout le monde. Le lendemain, l’équipe est revenue et a nourri près de mille personnes.",
     "watch": "Voir en plein écran",
     "close": "Quitter le plein écran",
-    "open": "Ouvrir dans Drive",
+    "open": "Ouvrir le film",
     "language": "Portugais"
   },
   "sw": {
@@ -160,7 +160,7 @@ window.SITE_FILM = {
     "summary": "Katika kijiji cha Mateu, chakula kiliisha kabla ya kila mtu kupata mlo. Siku iliyofuata, timu ilirudi na kuwalisha karibu watu elfu moja.",
     "watch": "Tazama kwenye skrini nzima",
     "close": "Ondoka kwenye skrini nzima",
-    "open": "Fungua kwenye Drive",
+    "open": "Fungua filamu",
     "language": "Kireno"
   }
 };

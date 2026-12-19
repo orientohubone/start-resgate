@@ -6,7 +6,7 @@ const trans=(value,lang)=> typeof value==='object' ? (value[lang]||value.pt||'')
 window.buildPage=function(lang){
 const t=window.TRANSLATIONS[lang]||window.TRANSLATIONS.pt,d=window.START_RESGATE,wa='https://wa.me/553288841701';
 const film=window.SITE_FILM[lang];
-const driveFilm='https://drive.google.com/file/d/1-SGuX32IuEt9emFFfo4qbfR09jPY0hic';
+const filmUrl='https://github.com/orientohubone/start-resgate/releases/download/filme-v1/Start-Resgate-No-dia-seguinte.mp4';
 const extra=window.SITE_LOCALE_EXTRAS[lang]||{},languages=window.SITE_LANGUAGES,selectedLanguage=languages.find(item=>item.code===lang);
 const title=(label,a,b)=>`<div><span class="eyebrow">${label}</span><h2>${a}<br><span>${b}</span></h2></div>`;
 const empty=(type,a,b)=>`<div class="empty-state"><span class="empty-icon">${icon(type)}</span><div><h3>${a}</h3><p>${b}</p></div></div>`;
@@ -38,19 +38,19 @@ return `<a class="skip-link" href="#main">${t.skip}</a><div class="topline"><div
       <p>${film.summary}</p>
     </div>
     <div class="film-stage">
-      <iframe id="mission-player" title="No dia seguinte — Start Resgate" loading="lazy"
-        src="${driveFilm}/preview" width="1920" height="1080"
-        allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <button type="button" class="film-close" aria-label="${film.close}">×</button>
+      <video id="mission-player" width="1920" height="1080" controls playsinline preload="none" poster="/filme/no-dia-seguinte.webp" aria-labelledby="film-heading">
+        <source src="${filmUrl}" type="video/mp4">
+        <a href="${filmUrl}">${film.open}</a>
+      </video>
+      <button hidden type="button" class="film-play" aria-label="${film.open}" aria-controls="mission-player">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.8v14.4L20 12z"/></svg>
+      </button>
     </div>
-    <div class="film-actions">
-    <a class="btn film-watch" href="${driveFilm}/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-controls="mission-player">
+    <a class="btn film-watch" href="${filmUrl}" aria-controls="mission-player">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><path fill="currentColor" stroke="none" d="M9 7.5 16 12l-7 4.5Z"/></svg>
       ${film.watch}
     </a>
-    <a class="film-direct" href="${driveFilm}/view?usp=sharing" target="_blank" rel="noopener noreferrer">${film.open} <span aria-hidden="true">↗</span></a>
-    </div>
+    <dialog class="film-theater" aria-labelledby="film-heading"><button type="button" class="film-close" aria-label="${film.close}">×</button></dialog>
   </div>
 </section>
 <section class="participation-band" aria-label="${t.heroSecondary}"><a href="#sobre"><img class="participation-photo" src="/fotos/chegada-africa/africa-im1.jpg" alt="" loading="lazy" width="720" height="720"><div class="participation-copy"><small class="participation-number" aria-hidden="true">01 / START RESGATE</small><span>${t.heroPrimary}</span><p>${extra.participation?.[0]||{"pt":"A fé nos aproxima. A presença transforma.","en":"Faith brings us together. Presence makes a difference.","es":"La fe nos acerca. La presencia transforma."}[lang]}</p></div><div class="participation-icon" aria-hidden="true">${icon('globe')}<b>↗</b></div></a><a href="${wa}" target="_blank" rel="noopener"><img class="participation-photo" src="/fotos/Tandaboso-kiriate-im1.jpg" alt="" loading="lazy" width="720" height="720"><div class="participation-copy"><small class="participation-number" aria-hidden="true">02 / START RESGATE</small><span>${t.heroSecondary}</span><p>${extra.participation?.[1]||{"pt":"Há lugar para você nessa história.","en":"There is a place for you in this story.","es":"Hay un lugar para ti en esta historia."}[lang]}</p></div><div class="participation-icon" aria-hidden="true">${icon('users')}<b>↗</b></div></a><a href="#apoie"><img class="participation-photo" src="/fotos/chegada-africa/africa-im4.jpg" alt="" loading="lazy" width="720" height="720"><div class="participation-copy"><small class="participation-number" aria-hidden="true">03 / START RESGATE</small><span>${t.navSupport}</span><p>${extra.participation?.[2]||{"pt":"Seu cuidado pode chegar mais longe.","en":"Your care can reach further.","es":"Tu cuidado puede llegar más lejos."}[lang]}</p></div><div class="participation-icon" aria-hidden="true">${icon('heart')}<b>↗</b></div></a></section>
